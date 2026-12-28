@@ -1,0 +1,763 @@
+diff --git a/src/StreamWeightActor.sol b/src/StreamWeightActor.sol
+index 3c4a492..16b8fd2 100644
+--- a/src/StreamWeightActor.sol
++++ b/src/StreamWeightActor.sol
+@@ -1,12 +1,15 @@
+ // SPDX-License-Identifier: Apache-2.0 OR MIT
+ pragma solidity ^0.8.36;
+ 
++import {EXIT_SUCCESS} from "fvm-solidity/FVMErrors.sol";
++
+ import {IServiceRewardsActor} from "./interfaces/IServiceRewardsActor.sol";
+ import {Epoch, currentEpoch} from "./lib/Epoch.sol";
+ import {FixedU18} from "./lib/FixedU18.sol";
+ import {GateParams, GateParamsLibrary} from "./lib/GateParams.sol";
+ import {FVMRewards} from "./lib/FVMRewards.sol";
+-import {PendingOp, SERVICE_ID, Share, WeightRecord, WeightRecordUpdate} from "./lib/FVMRewardTypes.sol";
++import {PendingOp, Share, WeightRecord, WeightRecordUpdate} from "./lib/FVMRewardTypes.sol";
++import {OpenStreamsLibrary} from "./lib/OpenStreams.sol";
+ import {UnanimousProxied} from "./lib/UnanimousProxied.sol";
+ 
+ int256 constant STEP = 5e16; // 5%
+@@ -96,6 +99,7 @@ contract StreamWeightActor is UnanimousProxied {
+     function cancelPending(uint64 id, PendingOp op) external anyOwner {
+         // any owner can immediately cancel any pending operation
+         FVMRewards.cancelPending(id, op);
++        OpenStreamsLibrary.cancelPair(id, op);
+     }
+ 
+     /// @notice Cancels a queued discretionary weight-schedule write (SetWeightRecords).
+@@ -104,6 +108,7 @@ contract StreamWeightActor is UnanimousProxied {
+     function cancelPendingWeight(PendingOp op) external anyOwner {
+         // any owner can immediately cancel any pending operation
+         FVMRewards.cancelPendingWeight(op);
++        OpenStreamsLibrary.cancelPair(0, op);
+         GateParamsLibrary.getGateCheckSlot().pendingWeightUntil = Epoch.wrap(0);
+     }
+ 
+@@ -134,16 +139,21 @@ contract StreamWeightActor is UnanimousProxied {
+         if (passed) {
+             int256 next = (int256(uint256(loaded.steps)) + 3) * STEP;
+ 
+-            WeightRecordUpdate[] memory updates = new WeightRecordUpdate[](1);
+-            updates[0].id = SERVICE_ID;
+-            updates[0].record.floor = next;
+-            updates[0].record.tStart = SRA.quarterStart(quarter);
+-            updates[0].record.vStart = next;
+-            updates[0].record.cap = next;
+-            updates[0].record.slope = 0;
++            OpenStreamsLibrary.settle();
++            WeightRecordUpdate[] memory updates =
++                OpenStreamsLibrary.gateBatch(next, SRA.quarterStart(quarter), currentEpoch() + HOLD);
+ 
+             gateParamsInfo.params.steps++;
+-            FVMRewards.stepWeightRecords(updates);
++            int256 exitCode = FVMRewards.tryStepWeightRecords(updates);
++            if (exitCode != EXIT_SUCCESS && updates.length > 1) {
++                // If the open stream is not live in f02 (unregistered, vetoed, or removed), fall
++                // back to stepping SERVICE_ID alone; f02 still enforces sum(w) <= 1.
++                WeightRecordUpdate[] memory serviceOnly = new WeightRecordUpdate[](1);
++                serviceOnly[0] = updates[0];
++                FVMRewards.stepWeightRecords(serviceOnly);
++            } else {
++                require(exitCode == EXIT_SUCCESS, FVMRewards.StepWeightRecordsFailed(exitCode));
++            }
+         }
+         emit QuarterlyGateCheckResult(quarter, passed, loaded.steps + (passed ? 1 : 0));
+     }
+@@ -165,6 +175,61 @@ contract StreamWeightActor is UnanimousProxied {
+         emit GateParamsSet(params);
+     }
+ 
++    event OpenStreamSet(OpenStreamsLibrary.OpenStream open);
++
++    /// @notice Names the stream that hosts permissionless streams and the share of the residual it may
++    /// hold. From then on every passed gate lowers it in the batch that raises the service weight.
++    /// @dev HOLD-epoch timelock after unanimity, like the gate parameters.
++    function setOpenStream(OpenStreamsLibrary.OpenStream calldata open) external {
++        OpenStreamsLibrary.validate(open);
++        _setOpenStream(open, keccak256(msg.data));
++    }
++
++    function _setOpenStream(OpenStreamsLibrary.OpenStream calldata open, bytes32 taskId)
++        private
++        unanimous(taskId, HOLD)
++    {
++        OpenStreamsLibrary.requireEmpty();
++        OpenStreamsLibrary.OpenStream storage stored = OpenStreamsLibrary.getOpenStream();
++        stored.id = open.id;
++        stored.rho = open.rho;
++        stored.cap = open.cap;
++        stored.fipCap = open.fipCap;
++        stored.consensus = open.consensus;
++        emit OpenStreamSet(open);
++    }
++
++    /// @dev Only the designated registry may route qualified rows. Its decision
++    /// includes volume, ranking, tenure and closure. f02 sees the SWA as caller.
++    function setPromotionRegistry(address registry) external unanimous(keccak256(msg.data), HOLD) {
++        OpenStreamsLibrary.requireEmpty();
++        OpenStreamsLibrary.promotions().registry = registry;
++    }
++
++    function _slotWindow() private returns (int256 service, Epoch start) {
++        require(msg.sender == OpenStreamsLibrary.promotions().registry, OpenStreamsLibrary.InvalidOpenStream());
++        GateParamsLibrary.gateCheck();
++        OpenStreamsLibrary.settle();
++        GateParamsLibrary.GateParamsInfo storage g = GateParamsLibrary.getGateParamsSlot();
++        service = (int256(uint256(g.params.steps)) + 2) * STEP;
++        start = currentEpoch() + HOLD;
++        // Finish before the next posting window even opens. At the terminal
++        // step there are no more checks, but outstanding positions must close.
++        if (g.params.steps < GateParamsLibrary.GATE_STEPS) {
++            require(start < SRA.quarterStart(g.lastCheckedQuarter + 1), OpenStreamsLibrary.InvalidOpenStream());
++        }
++    }
++
++    function promote(address vault, int256 share) external returns (uint64) {
++        (int256 service, Epoch start) = _slotWindow();
++        return OpenStreamsLibrary.promote(vault, share, service, start);
++    }
++
++    function demote(uint64 id) external {
++        (int256 service, Epoch start) = _slotWindow();
++        OpenStreamsLibrary.demote(id, service, start);
++    }
++
+     function veto(bytes32 taskId) public override {
+         super.veto(taskId);
+         GateParamsLibrary.GateCheckBlockers storage gateCheck = GateParamsLibrary.getGateCheckSlot();
+diff --git a/storage-layout/layout.json b/storage-layout/layout.json
+index 9a99651..04c8e57 100644
+--- a/storage-layout/layout.json
++++ b/storage-layout/layout.json
+@@ -315,5 +315,610 @@
+       }
+     ],
+     "namespace": "Solstice.SRA.Quarter"
++  },
++  {
++    "name": "openStream",
++    "slot": 16,
++    "offset": 0,
++    "type": "struct OpenStreamsLibrary.OpenStream",
++    "bytes": 288,
++    "members": [
++      {
++        "name": "id",
++        "slot": 0,
++        "offset": 0,
++        "type": "uint64",
++        "bytes": 8
++      },
++      {
++        "name": "rho",
++        "slot": 1,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      },
++      {
++        "name": "cap",
++        "slot": 2,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      },
++      {
++        "name": "fipCap",
++        "slot": 3,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      },
++      {
++        "name": "consensus",
++        "slot": 4,
++        "offset": 0,
++        "type": "struct WeightRecord",
++        "bytes": 160,
++        "members": [
++          {
++            "name": "vStart",
++            "slot": 0,
++            "offset": 0,
++            "type": "int256",
++            "bytes": 32
++          },
++          {
++            "name": "slope",
++            "slot": 1,
++            "offset": 0,
++            "type": "int256",
++            "bytes": 32
++          },
++          {
++            "name": "tStart",
++            "slot": 2,
++            "offset": 0,
++            "type": "Epoch",
++            "bytes": 8
++          },
++          {
++            "name": "floor",
++            "slot": 3,
++            "offset": 0,
++            "type": "int256",
++            "bytes": 32
++          },
++          {
++            "name": "cap",
++            "slot": 4,
++            "offset": 0,
++            "type": "int256",
++            "bytes": 32
++          }
++        ]
++      }
++    ],
++    "namespace": "Solstice.OpenStream"
++  },
++  {
++    "name": "promotions",
++    "slot": 25,
++    "offset": 0,
++    "type": "struct OpenStreamsLibrary.Promotions",
++    "bytes": 160,
++    "members": [
++      {
++        "name": "registry",
++        "slot": 0,
++        "offset": 0,
++        "type": "address",
++        "bytes": 20
++      },
++      {
++        "name": "highWater",
++        "slot": 0,
++        "offset": 20,
++        "type": "uint64",
++        "bytes": 8
++      },
++      {
++        "name": "active",
++        "slot": 1,
++        "offset": 0,
++        "type": "struct OpenStreamsLibrary.Position[]",
++        "bytes": 32,
++        "base": {
++          "type": "struct OpenStreamsLibrary.Position",
++          "bytes": 64,
++          "members": [
++            {
++              "name": "id",
++              "slot": 0,
++              "offset": 0,
++              "type": "uint64",
++              "bytes": 8
++            },
++            {
++              "name": "vault",
++              "slot": 0,
++              "offset": 8,
++              "type": "address",
++              "bytes": 20
++            },
++            {
++              "name": "share",
++              "slot": 1,
++              "offset": 0,
++              "type": "int256",
++              "bytes": 32
++            }
++          ]
++        }
++      },
++      {
++        "name": "pending",
++        "slot": 2,
++        "offset": 0,
++        "type": "struct OpenStreamsLibrary.Position",
++        "bytes": 64,
++        "members": [
++          {
++            "name": "id",
++            "slot": 0,
++            "offset": 0,
++            "type": "uint64",
++            "bytes": 8
++          },
++          {
++            "name": "vault",
++            "slot": 0,
++            "offset": 8,
++            "type": "address",
++            "bytes": 20
++          },
++          {
++            "name": "share",
++            "slot": 1,
++            "offset": 0,
++            "type": "int256",
++            "bytes": 32
++          }
++        ]
++      },
++      {
++        "name": "effective",
++        "slot": 4,
++        "offset": 0,
++        "type": "Epoch",
++        "bytes": 8
++      },
++      {
++        "name": "adding",
++        "slot": 4,
++        "offset": 8,
++        "type": "bool",
++        "bytes": 1
++      }
++    ],
++    "namespace": "Solstice.Promotions"
++  },
++  {
++    "name": "Solstice.Owners.ownerInfo",
++    "slot": 56621261476253663915380650229701643538481558189532186825681013163231678543104,
++    "offset": 0,
++    "type": "mapping(address => struct OwnersLibrary.OwnerInfo)",
++    "bytes": 32,
++    "value": {
++      "type": "struct OwnersLibrary.OwnerInfo",
++      "bytes": 32,
++      "members": [
++        {
++          "name": "bitId",
++          "slot": 0,
++          "offset": 0,
++          "type": "uint8",
++          "bytes": 1
++        }
++      ]
++    }
++  },
++  {
++    "name": "Solstice.Owners.nextBitCursor",
++    "slot": 56621261476253663915380650229701643538481558189532186825681013163231678543105,
++    "offset": 0,
++    "type": "uint8",
++    "bytes": 1
++  },
++  {
++    "name": "Solstice.Owners.allOwners",
++    "slot": 56621261476253663915380650229701643538481558189532186825681013163231678543105,
++    "offset": 1,
++    "type": "OwnerSet",
++    "bytes": 20
++  },
++  {
++    "name": "Solstice.PendingTasks.tasks",
++    "slot": 44947517209698908591631439130302812014691026553159273941758460721375197438720,
++    "offset": 0,
++    "type": "mapping(bytes32 => struct PendingTaskInfo)",
++    "bytes": 32,
++    "value": {
++      "type": "struct PendingTaskInfo",
++      "bytes": 32,
++      "members": [
++        {
++          "name": "task",
++          "slot": 0,
++          "offset": 0,
++          "type": "struct PendingTask",
++          "bytes": 32,
++          "members": [
++            {
++              "name": "modified",
++              "slot": 0,
++              "offset": 0,
++              "type": "Epoch",
++              "bytes": 8
++            },
++            {
++              "name": "approvals",
++              "slot": 0,
++              "offset": 8,
++              "type": "OwnerSet",
++              "bytes": 20
++            }
++          ]
++        }
++      ]
++    }
++  },
++  {
++    "name": "Solstice.GateCheck.pendingGateParamsTaskId",
++    "slot": 112289969237278538891874039098712500539623284706634457410577291072450084869888,
++    "offset": 0,
++    "type": "bytes32",
++    "bytes": 32
++  },
++  {
++    "name": "Solstice.GateCheck.pendingWeightUntil",
++    "slot": 112289969237278538891874039098712500539623284706634457410577291072450084869889,
++    "offset": 0,
++    "type": "Epoch",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.GateParams.lastCheckedQuarter",
++    "slot": 112929210347785220505206190490047843513150535947084507542433536052243108611584,
++    "offset": 0,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.GateParams.params",
++    "slot": 112929210347785220505206190490047843513150535947084507542433536052243108611585,
++    "offset": 0,
++    "type": "struct GateParams",
++    "bytes": 96,
++    "members": [
++      {
++        "name": "target",
++        "slot": 0,
++        "offset": 0,
++        "type": "struct VolumeTarget",
++        "bytes": 64,
++        "members": [
++          {
++            "name": "base",
++            "slot": 0,
++            "offset": 0,
++            "type": "FixedU18",
++            "bytes": 32
++          },
++          {
++            "name": "stepRatio",
++            "slot": 1,
++            "offset": 0,
++            "type": "FixedU18",
++            "bytes": 32
++          }
++        ]
++      },
++      {
++        "name": "steps",
++        "slot": 2,
++        "offset": 0,
++        "type": "uint64",
++        "bytes": 8
++      }
++    ]
++  },
++  {
++    "name": "Solstice.SRA.Registry.orchestrators",
++    "slot": 83220781372003894214239601969278909834156415726349431728691698775601224958976,
++    "offset": 0,
++    "type": "mapping(uint64 => struct SraStorage.OrchestratorInfo)",
++    "bytes": 32,
++    "value": {
++      "type": "struct SraStorage.OrchestratorInfo",
++      "bytes": 160,
++      "members": [
++        {
++          "name": "orchestrator",
++          "slot": 0,
++          "offset": 0,
++          "type": "address",
++          "bytes": 20
++        },
++        {
++          "name": "wallet",
++          "slot": 1,
++          "offset": 0,
++          "type": "address",
++          "bytes": 20
++        },
++        {
++          "name": "admitted",
++          "slot": 1,
++          "offset": 20,
++          "type": "bool",
++          "bytes": 1
++        },
++        {
++          "name": "mirrorA",
++          "slot": 2,
++          "offset": 0,
++          "type": "FixedU18",
++          "bytes": 32
++        },
++        {
++          "name": "mirrorB",
++          "slot": 3,
++          "offset": 0,
++          "type": "FixedU18",
++          "bytes": 32
++        },
++        {
++          "name": "admittedIndex",
++          "slot": 4,
++          "offset": 0,
++          "type": "uint64",
++          "bytes": 8
++        }
++      ]
++    }
++  },
++  {
++    "name": "Solstice.SRA.Registry.activeIdOf",
++    "slot": 83220781372003894214239601969278909834156415726349431728691698775601224958977,
++    "offset": 0,
++    "type": "mapping(address => uint64)",
++    "bytes": 32,
++    "value": {
++      "type": "uint64",
++      "bytes": 8
++    }
++  },
++  {
++    "name": "Solstice.SRA.Registry.bindings",
++    "slot": 83220781372003894214239601969278909834156415726349431728691698775601224958978,
++    "offset": 0,
++    "type": "mapping(bytes32 => uint64)",
++    "bytes": 32,
++    "value": {
++      "type": "uint64",
++      "bytes": 8
++    }
++  },
++  {
++    "name": "Solstice.SRA.Registry.allocatedIds",
++    "slot": 83220781372003894214239601969278909834156415726349431728691698775601224958979,
++    "offset": 0,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.SRA.Registry.admittedIds",
++    "slot": 83220781372003894214239601969278909834156415726349431728691698775601224958980,
++    "offset": 0,
++    "type": "uint64[]",
++    "bytes": 32,
++    "base": {
++      "type": "uint64",
++      "bytes": 8
++    }
++  },
++  {
++    "name": "Solstice.SRA.Quarter.lastSubmittedQuarter",
++    "slot": 23743569020494069988971505198836596844023821547973882440713348434008103121664,
++    "offset": 0,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.SRA.Quarter.mirrorAQuarter",
++    "slot": 23743569020494069988971505198836596844023821547973882440713348434008103121664,
++    "offset": 8,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.SRA.Quarter.mirrorBQuarter",
++    "slot": 23743569020494069988971505198836596844023821547973882440713348434008103121664,
++    "offset": 16,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.SRA.Quarter.totalUsd",
++    "slot": 23743569020494069988971505198836596844023821547973882440713348434008103121665,
++    "offset": 0,
++    "type": "mapping(uint64 => FixedU18)",
++    "bytes": 32,
++    "value": {
++      "type": "FixedU18",
++      "bytes": 32
++    }
++  },
++  {
++    "name": "Solstice.OpenStream.id",
++    "slot": 60924837658313453238560018237334610159403348281014381605080688010393504384000,
++    "offset": 0,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.OpenStream.rho",
++    "slot": 60924837658313453238560018237334610159403348281014381605080688010393504384001,
++    "offset": 0,
++    "type": "int256",
++    "bytes": 32
++  },
++  {
++    "name": "Solstice.OpenStream.cap",
++    "slot": 60924837658313453238560018237334610159403348281014381605080688010393504384002,
++    "offset": 0,
++    "type": "int256",
++    "bytes": 32
++  },
++  {
++    "name": "Solstice.OpenStream.fipCap",
++    "slot": 60924837658313453238560018237334610159403348281014381605080688010393504384003,
++    "offset": 0,
++    "type": "int256",
++    "bytes": 32
++  },
++  {
++    "name": "Solstice.OpenStream.consensus",
++    "slot": 60924837658313453238560018237334610159403348281014381605080688010393504384004,
++    "offset": 0,
++    "type": "struct WeightRecord",
++    "bytes": 160,
++    "members": [
++      {
++        "name": "vStart",
++        "slot": 0,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      },
++      {
++        "name": "slope",
++        "slot": 1,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      },
++      {
++        "name": "tStart",
++        "slot": 2,
++        "offset": 0,
++        "type": "Epoch",
++        "bytes": 8
++      },
++      {
++        "name": "floor",
++        "slot": 3,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      },
++      {
++        "name": "cap",
++        "slot": 4,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      }
++    ]
++  },
++  {
++    "name": "Solstice.Promotions.registry",
++    "slot": 102617849221005524980845007873988462627248663227007326368410466772331439843328,
++    "offset": 0,
++    "type": "address",
++    "bytes": 20
++  },
++  {
++    "name": "Solstice.Promotions.highWater",
++    "slot": 102617849221005524980845007873988462627248663227007326368410466772331439843328,
++    "offset": 20,
++    "type": "uint64",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.Promotions.active",
++    "slot": 102617849221005524980845007873988462627248663227007326368410466772331439843329,
++    "offset": 0,
++    "type": "struct OpenStreamsLibrary.Position[]",
++    "bytes": 32,
++    "base": {
++      "type": "struct OpenStreamsLibrary.Position",
++      "bytes": 64,
++      "members": [
++        {
++          "name": "id",
++          "slot": 0,
++          "offset": 0,
++          "type": "uint64",
++          "bytes": 8
++        },
++        {
++          "name": "vault",
++          "slot": 0,
++          "offset": 8,
++          "type": "address",
++          "bytes": 20
++        },
++        {
++          "name": "share",
++          "slot": 1,
++          "offset": 0,
++          "type": "int256",
++          "bytes": 32
++        }
++      ]
++    }
++  },
++  {
++    "name": "Solstice.Promotions.pending",
++    "slot": 102617849221005524980845007873988462627248663227007326368410466772331439843330,
++    "offset": 0,
++    "type": "struct OpenStreamsLibrary.Position",
++    "bytes": 64,
++    "members": [
++      {
++        "name": "id",
++        "slot": 0,
++        "offset": 0,
++        "type": "uint64",
++        "bytes": 8
++      },
++      {
++        "name": "vault",
++        "slot": 0,
++        "offset": 8,
++        "type": "address",
++        "bytes": 20
++      },
++      {
++        "name": "share",
++        "slot": 1,
++        "offset": 0,
++        "type": "int256",
++        "bytes": 32
++      }
++    ]
++  },
++  {
++    "name": "Solstice.Promotions.effective",
++    "slot": 102617849221005524980845007873988462627248663227007326368410466772331439843332,
++    "offset": 0,
++    "type": "Epoch",
++    "bytes": 8
++  },
++  {
++    "name": "Solstice.Promotions.adding",
++    "slot": 102617849221005524980845007873988462627248663227007326368410466772331439843332,
++    "offset": 8,
++    "type": "bool",
++    "bytes": 1
+   }
+ ]
+diff --git a/test/layout/StorageLayoutProbe.sol b/test/layout/StorageLayoutProbe.sol
+index c5c10df..f7a4c83 100644
+--- a/test/layout/StorageLayoutProbe.sol
++++ b/test/layout/StorageLayoutProbe.sol
+@@ -2,6 +2,7 @@
+ pragma solidity ^0.8.36;
+ 
+ import {GateParamsLibrary} from "../../src/lib/GateParams.sol";
++import {OpenStreamsLibrary} from "../../src/lib/OpenStreams.sol";
+ import {OwnersLibrary} from "../../src/lib/Owners.sol";
+ import {PendingTaskLibrary} from "../../src/lib/PendingTask.sol";
+ import {SraStorage} from "../../src/lib/SraStorage.sol";
+@@ -18,4 +19,6 @@ contract StorageLayoutProbe {
+     GateParamsLibrary.GateCheckBlockers internal gateCheck;
+     SraStorage.SraStorageRegistry internal sraRegistry;
+     SraStorage.SraStorageQuarter internal sraQuarter;
++    OpenStreamsLibrary.OpenStream internal openStream;
++    OpenStreamsLibrary.Promotions internal promotions;
+ }

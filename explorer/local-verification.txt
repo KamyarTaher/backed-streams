@@ -1,0 +1,42 @@
+Filecoin RFP 5 | Local run excerpts | 28 December 2026
+Input set SHA-256: 370ab89d26847be9600813cbae86ae82e3e44d152a01400b4f0e76114a258e9e
+
+python -m pytest -q tests/
+124 passed in 5.12s
+python -m backedstreams.run + python -m backedstreams.vectors (two clean comparisons)
+16 deterministic data/report files in results/ and solidity/EnvelopeVectors.sol match byte for byte
+
+REQUIRE_HALMOS=1 bash solidity/run.sh | selected stdout
+Solstice 7fb7b4eda6d0718dcad70f0603af5484d144a966
+forge Version: 1.11.0-Homebrew
+CI fuzz runs, invariant runs, invariant depth (256, 256, 500)
+Compiling 78 files with Solc 0.8.36
+Compiler run successful!
+[PASS] test_AStreamThatUsesTheResidualBlocksTheLiveGate() (gas: 2375124)
+Compiling 44 files with Solc 0.8.36
+Compiler run successful!
+[PASS] test_AStreamThatUsesTheResidualBlocksTheLiveGate() (gas: 2380416)
+[PASS] test_PromotionRewardClosureReuseAndExhaustion() (gas: 25782968)
+ SRAInvariantTest invariants (runs: 256, calls: 128000, reverts: 26831)
+Ran 29 test suites in 121.75s (130.47s CPU time): 467 tests passed, 0 failed, 0 skipped (467 total tests)
+storage layout snapshot is up to date
+storage layout is upgrade-safe relative to base
+Compiling 35 files with Solc 0.8.36
+Compiler run successful!
+| StreamWeightActor   | 22,695           | 23,221            | 1,881              | 25,931              |
+Compiling 116 files with Solc 0.8.36
+Compiler run successful!
+Running 10 tests for test/OpenStreamHalmos.t.sol:OpenStreamHalmos
+[PASS] check_ConsensusFloor(uint64) (paths: 7, time: 0.08s, bounds: [])
+[PASS] check_MonotoneEndpoints(uint64) (paths: 23, time: 0.59s, bounds: [])
+[PASS] check_NoRegistrationAtZero(address) (paths: 2, time: 0.04s, bounds: [])
+[PASS] check_PreRampWaitsForConsensus(uint64,uint64) (paths: 114, time: 3.00s, bounds: [])
+[PASS] check_PromotionBounds(uint64,uint64,uint64) (paths: 13, time: 0.29s, bounds: [])
+[PASS] check_ServiceRecord(uint8,uint64) (paths: 64, time: 1.34s, bounds: [])
+[PASS] check_TotalAtFullLending(uint64) (paths: 53, time: 1.07s, bounds: [])
+[PASS] check_TotalWithPromotion(uint64) (paths: 137, time: 2.97s, bounds: [])
+[PASS] check_ValidateRejectsSteepSlope(int256) (paths: 1, time: 0.02s, bounds: [])
+[PASS] check_ZeroCapacity(uint64) (paths: 10, time: 0.25s, bounds: [])
+Symbolic test result: 10 passed; 0 failed; time: 9.78s
+Solc warnings: 0
+Forge lint and Solc diagnostics are separate. Source-only runtime sizes exclude test contracts.

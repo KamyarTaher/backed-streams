@@ -1,0 +1,146 @@
+{
+  "snapshot_utc": "2026-12-27T19:56:54Z",
+  "solstice_revision": "7fb7b4eda6d0718dcad70f0603af5484d144a966",
+  "calibration_input": "calibration/q1_counted.csv",
+  "payment_projection": "Quarter 1, axlUSDC, transaction/log deduplication, local ordinals for transactions and payers.",
+  "payment_window": {
+    "quarter": 1,
+    "exclude_after_epoch": 6669823,
+    "asset": "axlUSDC",
+    "usd_per_token": 1,
+    "nominal_fee_benchmark": 0.85
+  },
+  "reward_attofil_per_epoch": "19515814948573122590",
+  "calendar": {
+    "activation": 6470280,
+    "seconds_per_epoch": 30,
+    "mainnet_epochs_per_quarter": 262974,
+    "calibration_epochs_per_quarter": 2880,
+    "mainnet_days_per_quarter": 91.31041666666667,
+    "calibration_days_per_quarter": 1.0,
+    "post": 8640,
+    "verification": 20160,
+    "hold": 20160
+  },
+  "capacity": {
+    "launch_check": 5,
+    "launch_checks": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "misses": {
+      "all_pass": [],
+      "q6_miss": [
+        6
+      ],
+      "q4_miss": [
+        4
+      ],
+      "slow_adoption_2_misses": [
+        4,
+        6
+      ]
+    },
+    "periods": 12,
+    "rho_bps": 5000,
+    "cap_wad": 50000000000000000,
+    "denominator": 1000000000000000000,
+    "qualification_periods": [
+      4,
+      2
+    ],
+    "promoted_share_bps": 1000,
+    "timing": "Earliest registration at check + 1. Full periods from hold expiry. A second hold follows qualification."
+  },
+  "market": {
+    "runs": 1000,
+    "seed": 5,
+    "sensitivity_runs": 200,
+    "assumptions": {
+      "gate_pass": 0.6,
+      "honest_at_start": 3,
+      "honest_arrivals": 0.75,
+      "first_volume_median": 8000.0,
+      "first_volume_sigma": 1.0,
+      "growth_mean": 0.12,
+      "growth_sigma": 0.3,
+      "failure": 0.08,
+      "backing_median": 60000.0,
+      "backing_sigma": 0.7,
+      "honest_lock": 100000.0,
+      "fake_chances": 0.75
+    },
+    "quarterly_cost": 0.025,
+    "recovery_fil": 25.0,
+    "design": {
+      "assumed_detection": 0.15,
+      "match": 0.5,
+      "cap": 0.25,
+      "delay": 2,
+      "upfront": 0.2,
+      "bounty": 0.2
+    }
+  },
+  "collateral": {
+    "simulation_coefficient": 0.18146075911084228,
+    "simulation_coefficient_9dp": "0.181460759",
+    "simulation_fil_per_fil": 5.510833333333333,
+    "registry_bps": 1800,
+    "registry_coefficient": 0.18,
+    "registry_fil_per_fil": 5.555555555555555,
+    "rounding": "Conservative reduction to 1800 bps. The market uses the full coefficient, operator cash flows use the registry."
+  },
+  "registry": {
+    "payout_per_collateral_bps": 1800,
+    "match_bps": 5000,
+    "stream_cap_bps": 2500,
+    "upfront_bps": 2000,
+    "delay_quarters": 2,
+    "bounty_bps": 2000,
+    "opening_burn": 100000000000000000000,
+    "opening_step_bps": 12500,
+    "opening_half_life": 86400,
+    "idle_quarters": 2,
+    "challenger_bond_min": 500000000000000000000,
+    "challenger_bond_bps": 500
+  },
+  "operator": {
+    "apr": [
+      0.055,
+      0.1,
+      0.2
+    ],
+    "quarterly_discount": "APR / 4",
+    "price_micro_usd": [
+      441021,
+      220510,
+      88204
+    ],
+    "pool_fil": 88039,
+    "principal_fil": 60000,
+    "settled_usd": 8000,
+    "opening_floor_fil": 100,
+    "drop_after_upfront": 0.5,
+    "exclusions": [
+      "opening burn",
+      "gas",
+      "tax",
+      "backer compensation"
+    ]
+  },
+  "pilot": {
+    "design": "illustrative power calculation",
+    "illustrative_trials": 60,
+    "illustrative_true_rate": 0.25,
+    "candidate_lower_bound": 0.15,
+    "illustrative_wrongful_upper_limit": 0.01,
+    "interval": "two-sided 95% Clopper-Pearson",
+    "primary_endpoint": "upheld before release and within 30 simulated mainnet days",
+    "assignment": "Cryptographic hash commitment seals the blind allocation before events and reveals seed, labels and exclusions after decisions lock.",
+    "abstain": "0% live allocation if either active or escrow evidence is inconclusive, harm exceeds its predeclared limit, decisions are late or economics fail.",
+    "live_allocation_pct": 0
+  }
+}

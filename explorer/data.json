@@ -1,0 +1,4401 @@
+{
+  "sources": {
+    "sim/backedstreams/__init__.py": {
+      "path": "sim/backedstreams/__init__.py",
+      "sha256": "64bd1db9d3ad3ae168439e186b692b0138d042ad8013d63e9628f09306efe6bd"
+    },
+    "sim/backedstreams/attack.py": {
+      "path": "sim/backedstreams/attack.py",
+      "sha256": "e5102b1f70e8912f8dbb508c1e5a0efd1385413110a7ae3e297193dae24f53d3"
+    },
+    "sim/backedstreams/charts.py": {
+      "path": "sim/backedstreams/charts.py",
+      "sha256": "342b328300a4cd06b53388732193189b8c33b31fe9904e67d85a740a40e4868d"
+    },
+    "sim/backedstreams/economy.py": {
+      "path": "sim/backedstreams/economy.py",
+      "sha256": "06ba7f6a4747458eb01e210c3a29b7f40aeaeb1c4770f0b171ef13ce2865abc4"
+    },
+    "sim/backedstreams/f02.py": {
+      "path": "sim/backedstreams/f02.py",
+      "sha256": "79a09cb77a13dbc7effd119279cc87a81784295a7cf158e043b93c7b25f34574"
+    },
+    "sim/backedstreams/payments.py": {
+      "path": "sim/backedstreams/payments.py",
+      "sha256": "8997443ff76ea48230110f3cb37220fb62e6415e9188703db64163c3e3d979b9"
+    },
+    "sim/backedstreams/registry.py": {
+      "path": "sim/backedstreams/registry.py",
+      "sha256": "6b3f9ccd9d3d93f089036edacafe956ff94cb95094a548395dfc46b37aea390f"
+    },
+    "sim/backedstreams/report.py": {
+      "path": "sim/backedstreams/report.py",
+      "sha256": "d0d64b3db3adf90912d9306f034cd4ba751fc3e555a0836f333f20c3083129bf"
+    },
+    "sim/backedstreams/rules.py": {
+      "path": "sim/backedstreams/rules.py",
+      "sha256": "8baed3ac80d204e76e24dbd22fba3dad9e4a44f9c330913f0dcbd4e9e4237621"
+    },
+    "sim/backedstreams/run.py": {
+      "path": "sim/backedstreams/run.py",
+      "sha256": "8db9e7c6223a842cede688c09dd5bf31ba0df0666ceff546c60656af276df521"
+    },
+    "sim/backedstreams/schedule.py": {
+      "path": "sim/backedstreams/schedule.py",
+      "sha256": "b9a1f4f57a8c4ca454b45cc0d1903b88b6a1a68b36445bfa0caa78e1746d1906"
+    },
+    "sim/backedstreams/swa.py": {
+      "path": "sim/backedstreams/swa.py",
+      "sha256": "a34e84c9beb4bba781b582dde767dad571b22b7084ef6a0a64d5cad0953b5db9"
+    },
+    "sim/backedstreams/theory.py": {
+      "path": "sim/backedstreams/theory.py",
+      "sha256": "4226ce90a56a7b50f18e235352aec4c08e82af0a52f14a0bb45b5de552d24ac8"
+    },
+    "sim/backedstreams/vectors.py": {
+      "path": "sim/backedstreams/vectors.py",
+      "sha256": "1b6106abbb740b374c9222f2134cd63d4a03b3593dbdd05c1ccd9bcb13cd82e1"
+    },
+    "sim/backedstreams/wire.py": {
+      "path": "sim/backedstreams/wire.py",
+      "sha256": "f2790c117c6d8a48b45251f22e308d78ec3bff0eb59e87c8eeb63c305b138f93"
+    },
+    "sim/calibration/mainnet_snapshot.json": {
+      "path": "sim/calibration/mainnet_snapshot.json",
+      "sha256": "a4a2eec2a0f80d485113cef23a668925a62f9d4c2983bb98c946de28dad33e88"
+    },
+    "sim/calibration/q1_counted.csv": {
+      "path": "sim/calibration/q1_counted.csv",
+      "sha256": "3bf0cf34395ff7753ca771a766e1c9d99b3e39b8917c7fd0b882af1d8cb9cc4a"
+    },
+    "sim/proofs/__init__.py": {
+      "path": "sim/proofs/__init__.py",
+      "sha256": "61647da6db5c1fe27ea640492f4d8545efb80c775d90b2bf4351cce991b2e6f2"
+    },
+    "sim/proofs/__main__.py": {
+      "path": "sim/proofs/__main__.py",
+      "sha256": "3cbd750ce73787e1ae63f15dfaf88e38e0f105e7e0fbc6868c0a23a521924738"
+    },
+    "sim/proofs/collateral.py": {
+      "path": "sim/proofs/collateral.py",
+      "sha256": "21343111bb52abc559a3ba26759192e6c4bfac3400ca0bd82c8ec02273b917bb"
+    },
+    "sim/proofs/engine.py": {
+      "path": "sim/proofs/engine.py",
+      "sha256": "e6647d0c78c31960dee17bdf9a9c652688cd084b726abe215d3e3fbbb8f84a41"
+    },
+    "sim/proofs/envelope.py": {
+      "path": "sim/proofs/envelope.py",
+      "sha256": "6c26447474b7af6aba17212e66993dedb277f77d540dc3b8d5735d58842237bc"
+    },
+    "sim/proofs/evm.py": {
+      "path": "sim/proofs/evm.py",
+      "sha256": "dafb8c3835f7f38454661004b4f97f9548612e357e7e2418c0c055241da0b340"
+    },
+    "sim/proofs/foundry/foundry.toml": {
+      "path": "sim/proofs/foundry/foundry.toml",
+      "sha256": "7a60d5c240cf63005cb43a2ff898578c641cb43358d9445dc669eb97de98f3dd"
+    },
+    "sim/proofs/foundry/test/Proofs.t.sol": {
+      "path": "sim/proofs/foundry/test/Proofs.t.sol",
+      "sha256": "c6537624333863b6a96cc5177f154b882ecbc178a960942b1a6264d008781784"
+    },
+    "sim/proofs/foundry/vendor/fvm-solidity/FVMActors.sol": {
+      "path": "sim/proofs/foundry/vendor/fvm-solidity/FVMActors.sol",
+      "sha256": "100e60b185051121857f575bb6f19846ca66c05076022c2a1261cce9e0db0af9"
+    },
+    "sim/proofs/foundry/vendor/fvm-solidity/FVMCodec.sol": {
+      "path": "sim/proofs/foundry/vendor/fvm-solidity/FVMCodec.sol",
+      "sha256": "3f3c9c729b698a451d09f9ecd8c02bceef1640843dd28ef5348b585cd2f25916"
+    },
+    "sim/proofs/foundry/vendor/fvm-solidity/FVMErrors.sol": {
+      "path": "sim/proofs/foundry/vendor/fvm-solidity/FVMErrors.sol",
+      "sha256": "caa0d0610cd0732b338a8b23c268e1c18b9c0d55570222fae11384961eae0ae3"
+    },
+    "sim/proofs/foundry/vendor/fvm-solidity/FVMFlags.sol": {
+      "path": "sim/proofs/foundry/vendor/fvm-solidity/FVMFlags.sol",
+      "sha256": "75facd400f93433c00084d55105d33239c2751c413f80f5e8fdf03a90bea2a6e"
+    },
+    "sim/proofs/foundry/vendor/fvm-solidity/FVMPrecompiles.sol": {
+      "path": "sim/proofs/foundry/vendor/fvm-solidity/FVMPrecompiles.sol",
+      "sha256": "e4cc6ee105bc4155b46cd53bdb628e0c0bfca5e91cf4856771065546bf134bea"
+    },
+    "sim/proofs/foundry/vendor/solstice/Epoch.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/Epoch.sol",
+      "sha256": "f4178f4fbdffe089f512003b8a9e89ea7094b8cbc689be3d7bedd89ff73e0736"
+    },
+    "sim/proofs/foundry/vendor/solstice/FVMRewardMethod.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/FVMRewardMethod.sol",
+      "sha256": "71b134ff71fc1d8b1f5ebb208e18b3e87ff49adb8b2e58d9fab68b9aa289c7de"
+    },
+    "sim/proofs/foundry/vendor/solstice/FVMRewardTypes.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/FVMRewardTypes.sol",
+      "sha256": "4d707fd927b1326dae421ba76ea49c2f1ff2f8ec40c3d1815b49ce635ec5b917"
+    },
+    "sim/proofs/foundry/vendor/solstice/FVMRewards.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/FVMRewards.sol",
+      "sha256": "ae1a49f47ad66b9a7c0265e9aceb2721fc07db2a51d6865006ce4a4e3f0070e6"
+    },
+    "sim/proofs/foundry/vendor/solstice/FixedU18.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/FixedU18.sol",
+      "sha256": "2e12d55b1cd1aaebd5a2a8fd878262a3e503a6413ad50d005abf6f5debefd015"
+    },
+    "sim/proofs/foundry/vendor/solstice/GateParams.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/GateParams.sol",
+      "sha256": "3e8c9fc2217371c59b84f425174f51d341e78184563be394221ae8cb8f0ef550"
+    },
+    "sim/proofs/foundry/vendor/solstice/OwnerSet.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/OwnerSet.sol",
+      "sha256": "aa705a71b2b1367c5f7a834a42b770d742c420f884ee4c2070fdba7d26439a13"
+    },
+    "sim/proofs/foundry/vendor/solstice/Owners.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/Owners.sol",
+      "sha256": "c38f3a333c806b25a7ae38ad64a4496d0b9b0bd9baad0587f2a8274328cfe8b8"
+    },
+    "sim/proofs/foundry/vendor/solstice/PendingTask.sol": {
+      "path": "sim/proofs/foundry/vendor/solstice/PendingTask.sol",
+      "sha256": "b4d2b718fc57f3ffd30f5f539eecd9d5cbb27ee2af8fd8e1e677d9ad62a012bd"
+    },
+    "sim/proofs/interpreter.py": {
+      "path": "sim/proofs/interpreter.py",
+      "sha256": "0db78410c2a79ad48d9d4193f5f5500019b1776388ab9343243244e08c453518"
+    },
+    "sim/proofs/registry.py": {
+      "path": "sim/proofs/registry.py",
+      "sha256": "abea3d1cb19f7ba08340fc0f1f520ed99640884dee299abb64e657003d1e5aeb"
+    },
+    "sim/proofs/requirements.txt": {
+      "path": "sim/proofs/requirements.txt",
+      "sha256": "3657d377ec58ae142bb32133d21c3e92723320efc27c8e1047c8790f318f120e"
+    },
+    "sim/proofs/run_proofs.sh": {
+      "path": "sim/proofs/run_proofs.sh",
+      "sha256": "c676ec68ecc4aabc19f767c4fc3fc8103cf14f6a48a33b892581aff0d9b8e32f"
+    },
+    "sim/proofs/selfcheck.py": {
+      "path": "sim/proofs/selfcheck.py",
+      "sha256": "96a7bfe6445d25be521e8d48b90c5886c94797eae9f714533dfe178bd915357e"
+    },
+    "sim/proofs/solidity.py": {
+      "path": "sim/proofs/solidity.py",
+      "sha256": "7753c05277746857eaf014dcb17c29461f7e05f66eb4011950217072c45b35aa"
+    },
+    "sim/proofs/suite.py": {
+      "path": "sim/proofs/suite.py",
+      "sha256": "5d385893def0ac2b25d49165c609b4ecc35b56241d25ecc4ec7dea75fa62d654"
+    },
+    "sim/proofs/veto.py": {
+      "path": "sim/proofs/veto.py",
+      "sha256": "fca5292466c20474ee8e3439a13ef09710633ae905e96a0daf28cbd41838c347"
+    },
+    "sim/pyproject.toml": {
+      "path": "sim/pyproject.toml",
+      "sha256": "b347eb537307003f8788a66ffb70d1b5a35ad7fd0c7f278fb7520bf910eb299e"
+    },
+    "RESULTS.md": {
+      "path": "sim/results/RESULTS.md",
+      "sha256": "468c3c2c3b9d4a072563af66fbd831d208e0b32b92fa496d760ef576f9b27a14"
+    },
+    "attacks.csv": {
+      "path": "sim/results/attacks.csv",
+      "sha256": "b6c5a2d42b7a46f336611e87b89e61b4827ba52326e1886c83512bba8fcb2a57",
+      "rows": 6
+    },
+    "blind_test.csv": {
+      "path": "sim/results/blind_test.csv",
+      "sha256": "da5b04ab7e2e16aab321a15ce45215f0f0f55866fa3a391973af26bbac79b3da",
+      "rows": 9
+    },
+    "dial.csv": {
+      "path": "sim/results/dial.csv",
+      "sha256": "e20514e12ec167e296fe128e1ff7968d5f76165da2258a6b5a8cb08fb24a73b0",
+      "rows": 99
+    },
+    "funded_lifetime.csv": {
+      "path": "sim/results/funded_lifetime.csv",
+      "sha256": "0c82ec807cbe1c583be63062b51dfc3edf20fd42e696e38a2ccc6a9b2622d443",
+      "rows": 20
+    },
+    "laundering.csv": {
+      "path": "sim/results/laundering.csv",
+      "sha256": "f30da8a81aaef39d08ac22650b7b247b7ed8a09db474223fed0084d324f08e11",
+      "rows": 8
+    },
+    "live.json": {
+      "path": "sim/results/live.json",
+      "sha256": "0a3cfc3c072f62db36e7bce34a186a01ca38c9d202b2b87efc77a9dd3d62ac81"
+    },
+    "market.csv": {
+      "path": "sim/results/market.csv",
+      "sha256": "3ad24d1012aab11e1c5dde39c3cb1a60d867c2c3e0c92a8de69c9b90dd25ddbb",
+      "rows": 5
+    },
+    "operator_economics.csv": {
+      "path": "sim/results/operator_economics.csv",
+      "sha256": "8e5878810403fd592f36b56c3018dc82c41484ca4cbbb3cb768924b26f5a8a65",
+      "rows": 8
+    },
+    "parameters.json": {
+      "path": "sim/results/parameters.json",
+      "sha256": "04b2d0e40347c61070a45e2512d786eb9d41a8b1b0f79eb22d4f44c67350af42"
+    },
+    "promotion_trace.json": {
+      "path": "sim/results/promotion_trace.json",
+      "sha256": "2fc74c86ce78e64024719e45988a20a5fa092bd9a6fcaba244281d3c22d7e061"
+    },
+    "room.csv": {
+      "path": "sim/results/room.csv",
+      "sha256": "6d6d39c5d1eaff67bc8a41194646701dd6a19bfe951f0496ac0f83b782a225a5",
+      "rows": 72
+    },
+    "stopping.csv": {
+      "path": "sim/results/stopping.csv",
+      "sha256": "00f92ec77e05e396e5455da0ad4f6152c492b7bdb95fdb0a501048e1c2aaf9e8",
+      "rows": 4
+    },
+    "wind_down.csv": {
+      "path": "sim/results/wind_down.csv",
+      "sha256": "ffb42132776099487ab0cda980abd398c770710a6219de9e7a7a566e26738223",
+      "rows": 6
+    },
+    "wire_conformance.json": {
+      "path": "sim/results/wire_conformance.json",
+      "sha256": "ced602d4522bcfb746eeb0703dbf64cd598dd5fcd2b12249d6e77e4981f1d393"
+    },
+    "wrong_guess.csv": {
+      "path": "sim/results/wrong_guess.csv",
+      "sha256": "3fbc3b0b3822300d65080651d9aaa9136377f48d0e2afd1b3a9be43f8e4eef74",
+      "rows": 44
+    },
+    "sim/solidity/EnvelopeVectors.sol": {
+      "path": "sim/solidity/EnvelopeVectors.sol",
+      "sha256": "e0e53315feff92deca07ecbb4aea1f69dae73edeaccf3aaba902be92443d0203"
+    },
+    "sim/solidity/LiveGate.t.sol": {
+      "path": "sim/solidity/LiveGate.t.sol",
+      "sha256": "5bf9505ab8ee2c76b8c42efad7cd08fbd0aff8e918e0250899b14af46e56be33"
+    },
+    "sim/solidity/OpenStreamGate.t.sol": {
+      "path": "sim/solidity/OpenStreamGate.t.sol",
+      "sha256": "6296dd43d8806e627561f82b1c6e86b7f876485e5ae2ab09518eb3aa4ab30457"
+    },
+    "sim/solidity/OpenStreamHalmos.t.sol": {
+      "path": "sim/solidity/OpenStreamHalmos.t.sol",
+      "sha256": "01792e153f30470b34e4c318c40b8970e1c036e6b02906732c6ce30eb33ab51d"
+    },
+    "sim/solidity/OpenStreams.sol": {
+      "path": "sim/solidity/OpenStreams.sol",
+      "sha256": "034de764cbf3c036605aea945620d77d95fa01fc79638a850634b726a0b7f314"
+    },
+    "sim/solidity/StreamWeightActor.patch": {
+      "path": "sim/solidity/StreamWeightActor.patch",
+      "sha256": "766d2381b953e3f29d27b08e3d8a8a022ff9c9b64d63e1b15b19eef9a0c8f9b0"
+    },
+    "sim/solidity/registry/foundry.toml": {
+      "path": "sim/solidity/registry/foundry.toml",
+      "sha256": "59084f45772e485d849f304a1c90ef3a853f17d56d75027b29562826a57924f8"
+    },
+    "sim/solidity/registry/src/BackedStreamsRegistry.sol": {
+      "path": "sim/solidity/registry/src/BackedStreamsRegistry.sol",
+      "sha256": "6053043748d1f2964554171f8687a81a8fad7f38656f44a41361fb71cee1f9d0"
+    },
+    "sim/solidity/registry/src/StreamVault.sol": {
+      "path": "sim/solidity/registry/src/StreamVault.sol",
+      "sha256": "fb7826b0344a7b91b43774511582f2507a3cfc0983fb5b5e2994b24be4a51c70"
+    },
+    "sim/solidity/registry/src/interfaces/IF02OpenStream.sol": {
+      "path": "sim/solidity/registry/src/interfaces/IF02OpenStream.sol",
+      "sha256": "0b570268a9923f150e05c7c99a68f1b8d745d6a92101de18d04bcd5887c60dff"
+    },
+    "sim/solidity/registry/test/BackedStreamsRegistry.t.sol": {
+      "path": "sim/solidity/registry/test/BackedStreamsRegistry.t.sol",
+      "sha256": "cdf23c2791e89cbb51eecefe86ea6506bb85b01c6fc3a99923608096569bf3a7"
+    },
+    "sim/solidity/registry/test/BackedStreamsRegistryInvariant.t.sol": {
+      "path": "sim/solidity/registry/test/BackedStreamsRegistryInvariant.t.sol",
+      "sha256": "ac8ad77b64df9d321d81a19118b71b5fb5d3cf9e5526c12a0e415ccfce6257c5"
+    },
+    "sim/solidity/registry/test/mocks/MockF02OpenStream.sol": {
+      "path": "sim/solidity/registry/test/mocks/MockF02OpenStream.sol",
+      "sha256": "b8e675b75c81ded362ebbadd0ce80771639974a0a0c5014c111c70e907907532"
+    },
+    "sim/solidity/registry/test/utils/FoundryTest.sol": {
+      "path": "sim/solidity/registry/test/utils/FoundryTest.sol",
+      "sha256": "8996315eaa0612a7555c02e9bed98f7063ade763256077ff182e3e3ebc4e3823"
+    },
+    "sim/solidity/run.sh": {
+      "path": "sim/solidity/run.sh",
+      "sha256": "35699006293a059851efd28cb8250962182bb25c51ae64d10a58e6a670ff0bda"
+    },
+    "sim/tests/test_calibration.py": {
+      "path": "sim/tests/test_calibration.py",
+      "sha256": "67310e393ee07b6a053f18633b8fbbeaa9074518fe0b49c697202db2c208060f"
+    },
+    "sim/tests/test_collateral.py": {
+      "path": "sim/tests/test_collateral.py",
+      "sha256": "e8e92914d8cab659df11dc7798214ea81285b712cf696f025b8931eaa10a3511"
+    },
+    "sim/tests/test_f02_vectors.py": {
+      "path": "sim/tests/test_f02_vectors.py",
+      "sha256": "0e8eb92287b058e5d621dabb02d471589ce3ed61fdc20649b272e5b51842fb0d"
+    },
+    "sim/tests/test_gate.py": {
+      "path": "sim/tests/test_gate.py",
+      "sha256": "cab8d2cca20102bf4ebb77728c561fcd692568a29babe7435f11f292d14bcfcb"
+    },
+    "sim/tests/test_registry.py": {
+      "path": "sim/tests/test_registry.py",
+      "sha256": "c90447b91b8e813827791de93a8119f08e47778c0be225341bae04f634757ba3"
+    },
+    "sim/tests/test_research.py": {
+      "path": "sim/tests/test_research.py",
+      "sha256": "51db547423a5ef39df7df1d062c3074e3a53c686b971f7eceb9dc5a6b2ab0a53"
+    },
+    "sim/proofs/RESULTS.md": {
+      "path": "sim/proofs/RESULTS.md",
+      "sha256": "06ac361f857f015d535f1075d0189ea9ef6c50f819cf768b55d2be4aa372890b"
+    },
+    "local-verification.txt": {
+      "path": "explorer/local-verification.txt",
+      "sha256": "9e7d5b1a852905eac8f9158de3d05ee37814932cdb34910fb20cd3f7d5aee88c"
+    },
+    "registry-foundry.txt": {
+      "path": "explorer/registry-foundry.txt",
+      "sha256": "6bd798990d928ab56cf9fc9e07f555ea5bf75d7b77fc91d7783ee89c65bc6c4c"
+    }
+  },
+  "tables": {
+    "attacks": [
+      {
+        "rule": "Share of volume",
+        "budget_fil": "88039.012553",
+        "honest_alone_fil": "88039.012553",
+        "honest_under_attack_fil": "6747.074734",
+        "taken_fil": "81291.937819",
+        "burned_fil": "0.0",
+        "expected_profit_fil": "428137.409674",
+        "fake_streams": "1",
+        "fake_volume_usd_each": "421696.503429",
+        "fil_locked_each": "0.0"
+      },
+      {
+        "rule": "Share of locked FIL",
+        "budget_fil": "88039.012553",
+        "honest_alone_fil": "88039.012553",
+        "honest_under_attack_fil": "28324.893637",
+        "taken_fil": "59714.118916",
+        "burned_fil": "0.0",
+        "expected_profit_fil": "231620.759602",
+        "fake_streams": "2",
+        "fake_volume_usd_each": "0.0",
+        "fil_locked_each": "316227.766017"
+      },
+      {
+        "rule": "Fees x clients score",
+        "budget_fil": "88039.012553",
+        "honest_alone_fil": "68544.659773",
+        "honest_under_attack_fil": "8822.870042",
+        "taken_fil": "79216.142511",
+        "burned_fil": "0.0",
+        "expected_profit_fil": "418920.048578",
+        "fake_streams": "4",
+        "fake_volume_usd_each": "74989.420933",
+        "fil_locked_each": "0.0"
+      },
+      {
+        "rule": "Capped at fees burned",
+        "budget_fil": "88039.012553",
+        "honest_alone_fil": "337.285526",
+        "honest_under_attack_fil": "337.285526",
+        "taken_fil": "0.0",
+        "burned_fil": "87701.727027",
+        "expected_profit_fil": "0.0",
+        "fake_streams": "0",
+        "fake_volume_usd_each": "0.0",
+        "fil_locked_each": "0.0"
+      },
+      {
+        "rule": "Same, fees recovered",
+        "budget_fil": "88039.012553",
+        "honest_alone_fil": "337.285526",
+        "honest_under_attack_fil": "307.061828",
+        "taken_fil": "87731.950726",
+        "burned_fil": "0.0",
+        "expected_profit_fil": "494569.524871",
+        "fake_streams": "1",
+        "fake_volume_usd_each": "10000000.0",
+        "fil_locked_each": "0.0"
+      },
+      {
+        "rule": "Backed streams",
+        "budget_fil": "88039.012553",
+        "honest_alone_fil": "39015.74605",
+        "honest_under_attack_fil": "39015.74605",
+        "taken_fil": "0.0",
+        "burned_fil": "49023.266503",
+        "expected_profit_fil": "0.0",
+        "fake_streams": "0",
+        "fake_volume_usd_each": "0.0",
+        "fil_locked_each": "0.0"
+      }
+    ],
+    "blind_test": [
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "3",
+        "trials": "60",
+        "rate": "0.05",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.010432329644",
+        "high": "0.139243246721",
+        "clears_15pct_lower_bound": "False",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "116.601021559296",
+        "reaches_service": "0.0",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "6",
+        "trials": "60",
+        "rate": "0.1",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.037591269109",
+        "high": "0.205057736708",
+        "clears_15pct_lower_bound": "False",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "30.113762914281",
+        "reaches_service": "0.207155927143",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "9",
+        "trials": "60",
+        "rate": "0.15",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.070956195257",
+        "high": "0.265740447757",
+        "clears_15pct_lower_bound": "False",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "14.574336429033",
+        "reaches_service": "0.595641589274",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "15",
+        "trials": "60",
+        "rate": "0.25",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.147186073799",
+        "high": "0.37859635548",
+        "clears_15pct_lower_bound": "False",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "5.662545774344",
+        "reaches_service": "0.818436355641",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "16",
+        "trials": "60",
+        "rate": "0.266666666667",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.16074645159",
+        "high": "0.396610340025",
+        "clears_15pct_lower_bound": "True",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "4.982621352784",
+        "reaches_service": "0.83543446618",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "24",
+        "trials": "60",
+        "rate": "0.4",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.275621578736",
+        "high": "0.534594562689",
+        "clears_15pct_lower_bound": "True",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "2.036101168186",
+        "reaches_service": "0.909097470795",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "timely_upheld",
+        "count": "36",
+        "trials": "60",
+        "rate": "0.6",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.465405437311",
+        "high": "0.724378421264",
+        "clears_15pct_lower_bound": "True",
+        "first_clearing_count": "16",
+        "power_at_true_25pct": "0.431202725036",
+        "collateral_per_fil_paid": "0.61544433646",
+        "reaches_service": "0.944613891588",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "one_family",
+        "count": "4",
+        "trials": "15",
+        "rate": "0.266666666667",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.077871546291",
+        "high": "0.551003241037",
+        "clears_15pct_lower_bound": "False",
+        "first_clearing_count": "",
+        "power_at_true_25pct": "",
+        "collateral_per_fil_paid": "13.029626926956",
+        "reaches_service": "0.634259326826",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      },
+      {
+        "design": "illustrative power calculation",
+        "allocation": "hash-committed blind split sealed before events",
+        "outcome": "honest_wrongly_upheld",
+        "count": "0",
+        "trials": "60",
+        "rate": "0.0",
+        "interval": "two-sided 95% Clopper-Pearson",
+        "low": "0.0",
+        "high": "0.059629492286",
+        "clears_15pct_lower_bound": "",
+        "first_clearing_count": "",
+        "power_at_true_25pct": "",
+        "collateral_per_fil_paid": "",
+        "reaches_service": "",
+        "decision_from_this_row_alone": "abstain",
+        "live_allocation_pct": "0",
+        "calibration_epochs": "2880",
+        "mainnet_epochs": "262974"
+      }
+    ],
+    "dial": [
+      {
+        "exposure": "0.01",
+        "collateral_per_fil_paid": "121.7799",
+        "cost": "3.084497",
+        "reaches_service": "0.0"
+      },
+      {
+        "exposure": "0.015",
+        "collateral_per_fil_paid": "80.128108",
+        "cost": "2.043203",
+        "reaches_service": "0.0"
+      },
+      {
+        "exposure": "0.02",
+        "collateral_per_fil_paid": "59.3096",
+        "cost": "1.52274",
+        "reaches_service": "0.0"
+      },
+      {
+        "exposure": "0.025",
+        "collateral_per_fil_paid": "46.824375",
+        "cost": "1.210609",
+        "reaches_service": "0.0"
+      },
+      {
+        "exposure": "0.03",
+        "collateral_per_fil_paid": "38.505767",
+        "cost": "1.002644",
+        "reaches_service": "0.0"
+      },
+      {
+        "exposure": "0.035",
+        "collateral_per_fil_paid": "32.568061",
+        "cost": "0.854202",
+        "reaches_service": "0.145798"
+      },
+      {
+        "exposure": "0.04",
+        "collateral_per_fil_paid": "28.1184",
+        "cost": "0.74296",
+        "reaches_service": "0.25704"
+      },
+      {
+        "exposure": "0.045",
+        "collateral_per_fil_paid": "24.660753",
+        "cost": "0.656519",
+        "reaches_service": "0.343481"
+      },
+      {
+        "exposure": "0.05",
+        "collateral_per_fil_paid": "21.8975",
+        "cost": "0.587437",
+        "reaches_service": "0.412563"
+      },
+      {
+        "exposure": "0.055",
+        "collateral_per_fil_paid": "19.639248",
+        "cost": "0.530981",
+        "reaches_service": "0.469019"
+      },
+      {
+        "exposure": "0.06",
+        "collateral_per_fil_paid": "17.759733",
+        "cost": "0.483993",
+        "reaches_service": "0.516007"
+      },
+      {
+        "exposure": "0.065",
+        "collateral_per_fil_paid": "16.171544",
+        "cost": "0.444289",
+        "reaches_service": "0.555711"
+      },
+      {
+        "exposure": "0.07",
+        "collateral_per_fil_paid": "14.812243",
+        "cost": "0.410306",
+        "reaches_service": "0.589694"
+      },
+      {
+        "exposure": "0.075",
+        "collateral_per_fil_paid": "13.636042",
+        "cost": "0.380901",
+        "reaches_service": "0.619099"
+      },
+      {
+        "exposure": "0.08",
+        "collateral_per_fil_paid": "12.6086",
+        "cost": "0.355215",
+        "reaches_service": "0.644785"
+      },
+      {
+        "exposure": "0.085",
+        "collateral_per_fil_paid": "11.703657",
+        "cost": "0.332591",
+        "reaches_service": "0.667409"
+      },
+      {
+        "exposure": "0.09",
+        "collateral_per_fil_paid": "10.900789",
+        "cost": "0.31252",
+        "reaches_service": "0.68748"
+      },
+      {
+        "exposure": "0.095",
+        "collateral_per_fil_paid": "10.18387",
+        "cost": "0.294597",
+        "reaches_service": "0.705403"
+      },
+      {
+        "exposure": "0.1",
+        "collateral_per_fil_paid": "9.54",
+        "cost": "0.2785",
+        "reaches_service": "0.7215"
+      },
+      {
+        "exposure": "0.105",
+        "collateral_per_fil_paid": "8.958737",
+        "cost": "0.263968",
+        "reaches_service": "0.736032"
+      },
+      {
+        "exposure": "0.11",
+        "collateral_per_fil_paid": "8.431536",
+        "cost": "0.250788",
+        "reaches_service": "0.749212"
+      },
+      {
+        "exposure": "0.115",
+        "collateral_per_fil_paid": "7.95134",
+        "cost": "0.238784",
+        "reaches_service": "0.761216"
+      },
+      {
+        "exposure": "0.12",
+        "collateral_per_fil_paid": "7.512267",
+        "cost": "0.227807",
+        "reaches_service": "0.772193"
+      },
+      {
+        "exposure": "0.125",
+        "collateral_per_fil_paid": "7.109375",
+        "cost": "0.217734",
+        "reaches_service": "0.782266"
+      },
+      {
+        "exposure": "0.13",
+        "collateral_per_fil_paid": "6.738485",
+        "cost": "0.208462",
+        "reaches_service": "0.791538"
+      },
+      {
+        "exposure": "0.135",
+        "collateral_per_fil_paid": "6.396034",
+        "cost": "0.199901",
+        "reaches_service": "0.800099"
+      },
+      {
+        "exposure": "0.14",
+        "collateral_per_fil_paid": "6.078971",
+        "cost": "0.191974",
+        "reaches_service": "0.808026"
+      },
+      {
+        "exposure": "0.145",
+        "collateral_per_fil_paid": "5.784665",
+        "cost": "0.184617",
+        "reaches_service": "0.815383"
+      },
+      {
+        "exposure": "0.15",
+        "collateral_per_fil_paid": "5.510833",
+        "cost": "0.177771",
+        "reaches_service": "0.822229"
+      },
+      {
+        "exposure": "0.155",
+        "collateral_per_fil_paid": "5.255491",
+        "cost": "0.171387",
+        "reaches_service": "0.828613"
+      },
+      {
+        "exposure": "0.16",
+        "collateral_per_fil_paid": "5.0169",
+        "cost": "0.165423",
+        "reaches_service": "0.834577"
+      },
+      {
+        "exposure": "0.165",
+        "collateral_per_fil_paid": "4.793533",
+        "cost": "0.159838",
+        "reaches_service": "0.840162"
+      },
+      {
+        "exposure": "0.17",
+        "collateral_per_fil_paid": "4.584041",
+        "cost": "0.154601",
+        "reaches_service": "0.845399"
+      },
+      {
+        "exposure": "0.175",
+        "collateral_per_fil_paid": "4.387232",
+        "cost": "0.149681",
+        "reaches_service": "0.850319"
+      },
+      {
+        "exposure": "0.18",
+        "collateral_per_fil_paid": "4.202044",
+        "cost": "0.145051",
+        "reaches_service": "0.854949"
+      },
+      {
+        "exposure": "0.185",
+        "collateral_per_fil_paid": "4.027532",
+        "cost": "0.140688",
+        "reaches_service": "0.859312"
+      },
+      {
+        "exposure": "0.19",
+        "collateral_per_fil_paid": "3.862847",
+        "cost": "0.136571",
+        "reaches_service": "0.863429"
+      },
+      {
+        "exposure": "0.195",
+        "collateral_per_fil_paid": "3.707231",
+        "cost": "0.132681",
+        "reaches_service": "0.867319"
+      },
+      {
+        "exposure": "0.2",
+        "collateral_per_fil_paid": "3.56",
+        "cost": "0.129",
+        "reaches_service": "0.871"
+      },
+      {
+        "exposure": "0.205",
+        "collateral_per_fil_paid": "3.420536",
+        "cost": "0.125513",
+        "reaches_service": "0.874487"
+      },
+      {
+        "exposure": "0.21",
+        "collateral_per_fil_paid": "3.288281",
+        "cost": "0.122207",
+        "reaches_service": "0.877793"
+      },
+      {
+        "exposure": "0.215",
+        "collateral_per_fil_paid": "3.162728",
+        "cost": "0.119068",
+        "reaches_service": "0.880932"
+      },
+      {
+        "exposure": "0.22",
+        "collateral_per_fil_paid": "3.043418",
+        "cost": "0.116085",
+        "reaches_service": "0.883915"
+      },
+      {
+        "exposure": "0.225",
+        "collateral_per_fil_paid": "2.929931",
+        "cost": "0.113248",
+        "reaches_service": "0.886752"
+      },
+      {
+        "exposure": "0.23",
+        "collateral_per_fil_paid": "2.821883",
+        "cost": "0.110547",
+        "reaches_service": "0.889453"
+      },
+      {
+        "exposure": "0.235",
+        "collateral_per_fil_paid": "2.718924",
+        "cost": "0.107973",
+        "reaches_service": "0.892027"
+      },
+      {
+        "exposure": "0.24",
+        "collateral_per_fil_paid": "2.620733",
+        "cost": "0.105518",
+        "reaches_service": "0.894482"
+      },
+      {
+        "exposure": "0.245",
+        "collateral_per_fil_paid": "2.527016",
+        "cost": "0.103175",
+        "reaches_service": "0.896825"
+      },
+      {
+        "exposure": "0.25",
+        "collateral_per_fil_paid": "2.4375",
+        "cost": "0.100938",
+        "reaches_service": "0.899062"
+      },
+      {
+        "exposure": "0.255",
+        "collateral_per_fil_paid": "2.351936",
+        "cost": "0.098798",
+        "reaches_service": "0.901202"
+      },
+      {
+        "exposure": "0.26",
+        "collateral_per_fil_paid": "2.270092",
+        "cost": "0.096752",
+        "reaches_service": "0.903248"
+      },
+      {
+        "exposure": "0.265",
+        "collateral_per_fil_paid": "2.191756",
+        "cost": "0.094794",
+        "reaches_service": "0.905206"
+      },
+      {
+        "exposure": "0.27",
+        "collateral_per_fil_paid": "2.11673",
+        "cost": "0.092918",
+        "reaches_service": "0.907082"
+      },
+      {
+        "exposure": "0.275",
+        "collateral_per_fil_paid": "2.04483",
+        "cost": "0.091121",
+        "reaches_service": "0.908879"
+      },
+      {
+        "exposure": "0.28",
+        "collateral_per_fil_paid": "1.975886",
+        "cost": "0.089397",
+        "reaches_service": "0.910603"
+      },
+      {
+        "exposure": "0.285",
+        "collateral_per_fil_paid": "1.90974",
+        "cost": "0.087743",
+        "reaches_service": "0.912257"
+      },
+      {
+        "exposure": "0.29",
+        "collateral_per_fil_paid": "1.846245",
+        "cost": "0.086156",
+        "reaches_service": "0.913844"
+      },
+      {
+        "exposure": "0.295",
+        "collateral_per_fil_paid": "1.785263",
+        "cost": "0.084632",
+        "reaches_service": "0.915368"
+      },
+      {
+        "exposure": "0.3",
+        "collateral_per_fil_paid": "1.726667",
+        "cost": "0.083167",
+        "reaches_service": "0.916833"
+      },
+      {
+        "exposure": "0.305",
+        "collateral_per_fil_paid": "1.670336",
+        "cost": "0.081758",
+        "reaches_service": "0.918242"
+      },
+      {
+        "exposure": "0.31",
+        "collateral_per_fil_paid": "1.616158",
+        "cost": "0.080404",
+        "reaches_service": "0.919596"
+      },
+      {
+        "exposure": "0.315",
+        "collateral_per_fil_paid": "1.564029",
+        "cost": "0.079101",
+        "reaches_service": "0.920899"
+      },
+      {
+        "exposure": "0.32",
+        "collateral_per_fil_paid": "1.51385",
+        "cost": "0.077846",
+        "reaches_service": "0.922154"
+      },
+      {
+        "exposure": "0.325",
+        "collateral_per_fil_paid": "1.465529",
+        "cost": "0.076638",
+        "reaches_service": "0.923362"
+      },
+      {
+        "exposure": "0.33",
+        "collateral_per_fil_paid": "1.418979",
+        "cost": "0.075474",
+        "reaches_service": "0.924526"
+      },
+      {
+        "exposure": "0.335",
+        "collateral_per_fil_paid": "1.374118",
+        "cost": "0.074353",
+        "reaches_service": "0.925647"
+      },
+      {
+        "exposure": "0.34",
+        "collateral_per_fil_paid": "1.330871",
+        "cost": "0.073272",
+        "reaches_service": "0.926728"
+      },
+      {
+        "exposure": "0.345",
+        "collateral_per_fil_paid": "1.289163",
+        "cost": "0.072229",
+        "reaches_service": "0.927771"
+      },
+      {
+        "exposure": "0.35",
+        "collateral_per_fil_paid": "1.248929",
+        "cost": "0.071223",
+        "reaches_service": "0.928777"
+      },
+      {
+        "exposure": "0.355",
+        "collateral_per_fil_paid": "1.210102",
+        "cost": "0.070253",
+        "reaches_service": "0.929747"
+      },
+      {
+        "exposure": "0.36",
+        "collateral_per_fil_paid": "1.172622",
+        "cost": "0.069316",
+        "reaches_service": "0.930684"
+      },
+      {
+        "exposure": "0.365",
+        "collateral_per_fil_paid": "1.136433",
+        "cost": "0.068411",
+        "reaches_service": "0.931589"
+      },
+      {
+        "exposure": "0.37",
+        "collateral_per_fil_paid": "1.101478",
+        "cost": "0.067537",
+        "reaches_service": "0.932463"
+      },
+      {
+        "exposure": "0.375",
+        "collateral_per_fil_paid": "1.067708",
+        "cost": "0.066693",
+        "reaches_service": "0.933307"
+      },
+      {
+        "exposure": "0.38",
+        "collateral_per_fil_paid": "1.035074",
+        "cost": "0.065877",
+        "reaches_service": "0.934123"
+      },
+      {
+        "exposure": "0.385",
+        "collateral_per_fil_paid": "1.003528",
+        "cost": "0.065088",
+        "reaches_service": "0.934912"
+      },
+      {
+        "exposure": "0.39",
+        "collateral_per_fil_paid": "0.973028",
+        "cost": "0.064326",
+        "reaches_service": "0.935674"
+      },
+      {
+        "exposure": "0.395",
+        "collateral_per_fil_paid": "0.943532",
+        "cost": "0.063588",
+        "reaches_service": "0.936412"
+      },
+      {
+        "exposure": "0.4",
+        "collateral_per_fil_paid": "0.915",
+        "cost": "0.062875",
+        "reaches_service": "0.937125"
+      },
+      {
+        "exposure": "0.405",
+        "collateral_per_fil_paid": "0.887395",
+        "cost": "0.062185",
+        "reaches_service": "0.937815"
+      },
+      {
+        "exposure": "0.41",
+        "collateral_per_fil_paid": "0.86068",
+        "cost": "0.061517",
+        "reaches_service": "0.938483"
+      },
+      {
+        "exposure": "0.415",
+        "collateral_per_fil_paid": "0.834823",
+        "cost": "0.060871",
+        "reaches_service": "0.939129"
+      },
+      {
+        "exposure": "0.42",
+        "collateral_per_fil_paid": "0.80979",
+        "cost": "0.060245",
+        "reaches_service": "0.939755"
+      },
+      {
+        "exposure": "0.425",
+        "collateral_per_fil_paid": "0.785551",
+        "cost": "0.059639",
+        "reaches_service": "0.940361"
+      },
+      {
+        "exposure": "0.43",
+        "collateral_per_fil_paid": "0.762077",
+        "cost": "0.059052",
+        "reaches_service": "0.940948"
+      },
+      {
+        "exposure": "0.435",
+        "collateral_per_fil_paid": "0.739338",
+        "cost": "0.058483",
+        "reaches_service": "0.941517"
+      },
+      {
+        "exposure": "0.44",
+        "collateral_per_fil_paid": "0.717309",
+        "cost": "0.057933",
+        "reaches_service": "0.942067"
+      },
+      {
+        "exposure": "0.445",
+        "collateral_per_fil_paid": "0.695964",
+        "cost": "0.057399",
+        "reaches_service": "0.942601"
+      },
+      {
+        "exposure": "0.45",
+        "collateral_per_fil_paid": "0.675278",
+        "cost": "0.056882",
+        "reaches_service": "0.943118"
+      },
+      {
+        "exposure": "0.455",
+        "collateral_per_fil_paid": "0.655228",
+        "cost": "0.056381",
+        "reaches_service": "0.943619"
+      },
+      {
+        "exposure": "0.46",
+        "collateral_per_fil_paid": "0.635791",
+        "cost": "0.055895",
+        "reaches_service": "0.944105"
+      },
+      {
+        "exposure": "0.465",
+        "collateral_per_fil_paid": "0.616947",
+        "cost": "0.055424",
+        "reaches_service": "0.944576"
+      },
+      {
+        "exposure": "0.47",
+        "collateral_per_fil_paid": "0.598674",
+        "cost": "0.054967",
+        "reaches_service": "0.945033"
+      },
+      {
+        "exposure": "0.475",
+        "collateral_per_fil_paid": "0.580954",
+        "cost": "0.054524",
+        "reaches_service": "0.945476"
+      },
+      {
+        "exposure": "0.48",
+        "collateral_per_fil_paid": "0.563767",
+        "cost": "0.054094",
+        "reaches_service": "0.945906"
+      },
+      {
+        "exposure": "0.485",
+        "collateral_per_fil_paid": "0.547095",
+        "cost": "0.053677",
+        "reaches_service": "0.946323"
+      },
+      {
+        "exposure": "0.49",
+        "collateral_per_fil_paid": "0.53092",
+        "cost": "0.053273",
+        "reaches_service": "0.946727"
+      },
+      {
+        "exposure": "0.495",
+        "collateral_per_fil_paid": "0.515228",
+        "cost": "0.052881",
+        "reaches_service": "0.947119"
+      },
+      {
+        "exposure": "0.5",
+        "collateral_per_fil_paid": "0.5",
+        "cost": "0.0525",
+        "reaches_service": "0.9475"
+      }
+    ],
+    "funded_lifetime": [
+      {
+        "launch_check": "2",
+        "scenario": "all_pass",
+        "measured_start_epoch": "6733254",
+        "reporting_start_epoch": "6996228",
+        "check_epoch": "7025028",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7045188",
+        "register_epoch": "7025029",
+        "first_eligible_epoch": "7045189",
+        "first_eligible_utc": "2027-05-07T03:54:30Z",
+        "funded_periods": "7",
+        "total_capacity_fil": "614049.391022628080289175",
+        "qualified_epoch_4q": "8097085",
+        "qualified_utc_4q": "2028-05-06T09:42:30Z",
+        "periods_after_4q": "3",
+        "capacity_after_4q_fil": "261893.340810342293716822",
+        "positive_promoted_periods_4q": "3",
+        "first_promoted_epoch_4q": "8117245",
+        "first_promoted_utc_4q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_4q_fil": "259685.059267012348224470",
+        "remaining_host_4q_fil": "233716.553340650528876176",
+        "promoted_10pct_4q_fil": "25968.505926361819348294",
+        "qualified_epoch_2q": "7571137",
+        "qualified_utc_2q": "2027-11-05T18:48:30Z",
+        "periods_after_2q": "5",
+        "capacity_after_2q_fil": "437971.365916546793354628",
+        "positive_promoted_periods_2q": "5",
+        "first_promoted_epoch_2q": "7591297",
+        "first_promoted_utc_2q": "2027-11-12T18:48:30Z",
+        "pool_after_promotion_2q_fil": "435763.084371871947919928",
+        "remaining_host_2q_fil": "392186.775935294090907594",
+        "promoted_10pct_2q_fil": "43576.308436577857012334",
+        "period_1_fil": "88039.012553025241879337",
+        "period_2_fil": "88039.012553056045055210",
+        "period_3_fil": "88039.012553086848231006",
+        "period_4_fil": "88039.012553117651406800",
+        "period_5_fil": "88039.012553148454582597",
+        "period_6_fil": "88039.012553179257758492",
+        "period_7_fil": "85815.315704014581375733",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "2",
+        "scenario": "q6_miss",
+        "measured_start_epoch": "6733254",
+        "reporting_start_epoch": "6996228",
+        "check_epoch": "7025028",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7045188",
+        "register_epoch": "7025029",
+        "first_eligible_epoch": "7045189",
+        "first_eligible_utc": "2027-05-07T03:54:30Z",
+        "funded_periods": "8",
+        "total_capacity_fil": "1122817.371023729742362946",
+        "qualified_epoch_4q": "8097085",
+        "qualified_utc_4q": "2028-05-06T09:42:30Z",
+        "periods_after_4q": "4",
+        "capacity_after_4q_fil": "770660.832916070241462528",
+        "positive_promoted_periods_4q": "4",
+        "first_promoted_epoch_4q": "8117245",
+        "first_promoted_utc_4q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_4q_fil": "758616.580639095932434006",
+        "remaining_host_4q_fil": "682754.922575438456824031",
+        "promoted_10pct_4q_fil": "75861.658063657475609975",
+        "qualified_epoch_2q": "7571137",
+        "qualified_utc_2q": "2027-11-05T18:48:30Z",
+        "periods_after_2q": "6",
+        "capacity_after_2q_fil": "946739.345917648455428399",
+        "positive_promoted_periods_2q": "6",
+        "first_promoted_epoch_2q": "7591297",
+        "first_promoted_utc_2q": "2027-11-12T18:48:30Z",
+        "pool_after_promotion_2q_fil": "944531.064372331010253466",
+        "remaining_host_2q_fil": "850077.957935835767869247",
+        "promoted_10pct_2q_fil": "94453.106436495242384219",
+        "period_1_fil": "88039.012553025241879337",
+        "period_2_fil": "88039.012553056045055210",
+        "period_3_fil": "88039.012553086848231006",
+        "period_4_fil": "88039.500448491365734865",
+        "period_5_fil": "214119.204546550444650838",
+        "period_6_fil": "214119.204546575512949877",
+        "period_7_fil": "214119.113711166289887541",
+        "period_8_fil": "128303.310111777993974272",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "2",
+        "scenario": "q4_miss",
+        "measured_start_epoch": "6733254",
+        "reporting_start_epoch": "6996228",
+        "check_epoch": "7025028",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7045188",
+        "register_epoch": "7025029",
+        "first_eligible_epoch": "7045189",
+        "first_eligible_utc": "2027-05-07T03:54:30Z",
+        "funded_periods": "8",
+        "total_capacity_fil": "1374977.755010550927129698",
+        "qualified_epoch_4q": "8097085",
+        "qualified_utc_4q": "2028-05-06T09:42:30Z",
+        "periods_after_4q": "4",
+        "capacity_after_4q_fil": "770660.832916070241462528",
+        "positive_promoted_periods_4q": "4",
+        "first_promoted_epoch_4q": "8117245",
+        "first_promoted_utc_4q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_4q_fil": "758616.580639095932434006",
+        "remaining_host_4q_fil": "682754.922575438456824031",
+        "promoted_10pct_4q_fil": "75861.658063657475609975",
+        "qualified_epoch_2q": "7571137",
+        "qualified_utc_2q": "2027-11-05T18:48:30Z",
+        "periods_after_2q": "6",
+        "capacity_after_2q_fil": "1198899.242009095925867086",
+        "positive_promoted_periods_2q": "6",
+        "first_promoted_epoch_2q": "7591297",
+        "first_promoted_utc_2q": "2027-11-12T18:48:30Z",
+        "pool_after_promotion_2q_fil": "1186854.989731232469097514",
+        "remaining_host_2q_fil": "1068169.490758540112451239",
+        "promoted_10pct_2q_fil": "118685.498972692356646275",
+        "period_1_fil": "88039.012553025241879337",
+        "period_2_fil": "88039.500448429759383275",
+        "period_3_fil": "214119.204546500308052760",
+        "period_4_fil": "214119.204546525376351798",
+        "period_5_fil": "214119.204546550444650838",
+        "period_6_fil": "214119.204546575512949877",
+        "period_7_fil": "214119.113711166289887541",
+        "period_8_fil": "128303.310111777993974272",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "2",
+        "scenario": "slow_adoption_2_misses",
+        "measured_start_epoch": "6733254",
+        "reporting_start_epoch": "6996228",
+        "check_epoch": "7025028",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7045188",
+        "register_epoch": "7025029",
+        "first_eligible_epoch": "7045189",
+        "first_eligible_utc": "2027-05-07T03:54:30Z",
+        "funded_periods": "9",
+        "total_capacity_fil": "1759050.525428038056102055",
+        "qualified_epoch_4q": "8097085",
+        "qualified_utc_4q": "2028-05-06T09:42:30Z",
+        "periods_after_4q": "5",
+        "capacity_after_4q_fil": "1154733.206273617947116791",
+        "positive_promoted_periods_4q": "5",
+        "first_promoted_epoch_4q": "8117245",
+        "first_promoted_utc_4q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_4q_fil": "1135061.264805456238524416",
+        "remaining_host_4q_fil": "1021555.138324910615602552",
+        "promoted_10pct_4q_fil": "113506.126480545622921864",
+        "qualified_epoch_2q": "7571137",
+        "qualified_utc_2q": "2027-11-05T18:48:30Z",
+        "periods_after_2q": "7",
+        "capacity_after_2q_fil": "1582972.012426583054839443",
+        "positive_promoted_periods_2q": "7",
+        "first_promoted_epoch_2q": "7591297",
+        "first_promoted_utc_2q": "2027-11-12T18:48:30Z",
+        "pool_after_promotion_2q_fil": "1570927.760150060408275640",
+        "remaining_host_2q_fil": "1413834.984135217094205553",
+        "promoted_10pct_2q_fil": "157092.776014843314070087",
+        "period_1_fil": "88039.012553025241879337",
+        "period_2_fil": "88039.500448429759383275",
+        "period_3_fil": "214119.204546500308052760",
+        "period_4_fil": "214119.601606464799669892",
+        "period_5_fil": "256607.596014303416867646",
+        "period_6_fil": "256607.596014303416867646",
+        "period_7_fil": "256607.596014303416867646",
+        "period_8_fil": "256607.108118929702539581",
+        "period_9_fil": "128303.310111777993974272",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "3",
+        "scenario": "all_pass",
+        "measured_start_epoch": "6996228",
+        "reporting_start_epoch": "7259202",
+        "check_epoch": "7288002",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7308162",
+        "register_epoch": "7288003",
+        "first_eligible_epoch": "7308163",
+        "first_eligible_utc": "2027-08-06T11:21:30Z",
+        "funded_periods": "6",
+        "total_capacity_fil": "526010.378469602838409838",
+        "qualified_epoch_4q": "8360059",
+        "qualified_utc_4q": "2028-08-05T17:09:30Z",
+        "periods_after_4q": "2",
+        "capacity_after_4q_fil": "173854.328257193839134225",
+        "positive_promoted_periods_4q": "2",
+        "first_promoted_epoch_4q": "8380219",
+        "first_promoted_utc_4q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_4q_fil": "171646.046714536346179074",
+        "remaining_host_4q_fil": "154481.442043287164599533",
+        "promoted_10pct_4q_fil": "17164.604671249181579541",
+        "qualified_epoch_2q": "7834111",
+        "qualified_utc_2q": "2028-02-05T02:15:30Z",
+        "periods_after_2q": "4",
+        "capacity_after_2q_fil": "349932.353363459945123622",
+        "positive_promoted_periods_2q": "4",
+        "first_promoted_epoch_2q": "7854271",
+        "first_promoted_utc_2q": "2028-02-12T02:15:30Z",
+        "pool_after_promotion_2q_fil": "347724.071819457547094035",
+        "remaining_host_2q_fil": "312951.664637986169268147",
+        "promoted_10pct_2q_fil": "34772.407181471377825888",
+        "period_1_fil": "88039.012553056045055210",
+        "period_2_fil": "88039.012553086848231006",
+        "period_3_fil": "88039.012553117651406800",
+        "period_4_fil": "88039.012553148454582597",
+        "period_5_fil": "88039.012553179257758492",
+        "period_6_fil": "85815.315704014581375733",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "3",
+        "scenario": "q6_miss",
+        "measured_start_epoch": "6996228",
+        "reporting_start_epoch": "7259202",
+        "check_epoch": "7288002",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7308162",
+        "register_epoch": "7288003",
+        "first_eligible_epoch": "7308163",
+        "first_eligible_utc": "2027-08-06T11:21:30Z",
+        "funded_periods": "7",
+        "total_capacity_fil": "1034778.358470704500483609",
+        "qualified_epoch_4q": "8360059",
+        "qualified_utc_4q": "2028-08-05T17:09:30Z",
+        "periods_after_4q": "3",
+        "capacity_after_4q_fil": "556541.628369519796811690",
+        "positive_promoted_periods_4q": "3",
+        "first_promoted_epoch_4q": "8380219",
+        "first_promoted_utc_4q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_4q_fil": "544497.376092990063566332",
+        "remaining_host_4q_fil": "490047.638483853787483934",
+        "promoted_10pct_4q_fil": "54449.737609136276082398",
+        "qualified_epoch_2q": "7834111",
+        "qualified_utc_2q": "2028-02-05T02:15:30Z",
+        "periods_after_2q": "5",
+        "capacity_after_2q_fil": "858700.333364561607197393",
+        "positive_promoted_periods_2q": "5",
+        "first_promoted_epoch_2q": "7854271",
+        "first_promoted_utc_2q": "2028-02-12T02:15:30Z",
+        "pool_after_promotion_2q_fil": "856492.051820000811238642",
+        "remaining_host_2q_fil": "770842.846638586787497546",
+        "promoted_10pct_2q_fil": "85649.205181414023741096",
+        "period_1_fil": "88039.012553056045055210",
+        "period_2_fil": "88039.012553086848231006",
+        "period_3_fil": "88039.500448491365734865",
+        "period_4_fil": "214119.204546550444650838",
+        "period_5_fil": "214119.204546575512949877",
+        "period_6_fil": "214119.113711166289887541",
+        "period_7_fil": "128303.310111777993974272",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "3",
+        "scenario": "q4_miss",
+        "measured_start_epoch": "6996228",
+        "reporting_start_epoch": "7259202",
+        "check_epoch": "7288002",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7308162",
+        "register_epoch": "7288003",
+        "first_eligible_epoch": "7308163",
+        "first_eligible_utc": "2027-08-06T11:21:30Z",
+        "funded_periods": "7",
+        "total_capacity_fil": "1286938.742457525685250361",
+        "qualified_epoch_4q": "8360059",
+        "qualified_utc_4q": "2028-08-05T17:09:30Z",
+        "periods_after_4q": "3",
+        "capacity_after_4q_fil": "556541.628369519796811690",
+        "positive_promoted_periods_4q": "3",
+        "first_promoted_epoch_4q": "8380219",
+        "first_promoted_utc_4q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_4q_fil": "544497.376092990063566332",
+        "remaining_host_4q_fil": "490047.638483853787483934",
+        "promoted_10pct_4q_fil": "54449.737609136276082398",
+        "qualified_epoch_2q": "7834111",
+        "qualified_utc_2q": "2028-02-05T02:15:30Z",
+        "periods_after_2q": "5",
+        "capacity_after_2q_fil": "984780.037462595617814326",
+        "positive_promoted_periods_2q": "5",
+        "first_promoted_epoch_2q": "7854271",
+        "first_promoted_utc_2q": "2028-02-12T02:15:30Z",
+        "pool_after_promotion_2q_fil": "972735.785185176732885500",
+        "remaining_host_2q_fil": "875462.206667000563754240",
+        "promoted_10pct_2q_fil": "97273.578518176169131260",
+        "period_1_fil": "88039.500448429759383275",
+        "period_2_fil": "214119.204546500308052760",
+        "period_3_fil": "214119.204546525376351798",
+        "period_4_fil": "214119.204546550444650838",
+        "period_5_fil": "214119.204546575512949877",
+        "period_6_fil": "214119.113711166289887541",
+        "period_7_fil": "128303.310111777993974272",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "3",
+        "scenario": "slow_adoption_2_misses",
+        "measured_start_epoch": "6996228",
+        "reporting_start_epoch": "7259202",
+        "check_epoch": "7288002",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7308162",
+        "register_epoch": "7288003",
+        "first_eligible_epoch": "7308163",
+        "first_eligible_utc": "2027-08-06T11:21:30Z",
+        "funded_periods": "8",
+        "total_capacity_fil": "1671011.512875012814222718",
+        "qualified_epoch_4q": "8360059",
+        "qualified_utc_4q": "2028-08-05T17:09:30Z",
+        "periods_after_4q": "4",
+        "capacity_after_4q_fil": "898125.610259314530249145",
+        "positive_promoted_periods_4q": "4",
+        "first_promoted_epoch_4q": "8380219",
+        "first_promoted_utc_4q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_4q_fil": "878453.668791152821919744",
+        "remaining_host_4q_fil": "790608.301912037540447968",
+        "promoted_10pct_4q_fil": "87845.366879115281471776",
+        "qualified_epoch_2q": "7834111",
+        "qualified_utc_2q": "2028-02-05T02:15:30Z",
+        "periods_after_2q": "6",
+        "capacity_after_2q_fil": "1368852.807880082746786683",
+        "positive_promoted_periods_2q": "6",
+        "first_promoted_epoch_2q": "7854271",
+        "first_promoted_utc_2q": "2028-02-12T02:15:30Z",
+        "pool_after_promotion_2q_fil": "1356808.555604004672063626",
+        "remaining_host_2q_fil": "1221127.700043677545508554",
+        "promoted_10pct_2q_fil": "135680.855560327126555072",
+        "period_1_fil": "88039.500448429759383275",
+        "period_2_fil": "214119.204546500308052760",
+        "period_3_fil": "214119.601606464799669892",
+        "period_4_fil": "256607.596014303416867646",
+        "period_5_fil": "256607.596014303416867646",
+        "period_6_fil": "256607.596014303416867646",
+        "period_7_fil": "256607.108118929702539581",
+        "period_8_fil": "128303.310111777993974272",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "4",
+        "scenario": "all_pass",
+        "measured_start_epoch": "7259202",
+        "reporting_start_epoch": "7522176",
+        "check_epoch": "7550976",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7571136",
+        "register_epoch": "7550977",
+        "first_eligible_epoch": "7571137",
+        "first_eligible_utc": "2027-11-05T18:48:30Z",
+        "funded_periods": "5",
+        "total_capacity_fil": "437971.365916546793354628",
+        "qualified_epoch_4q": "8623033",
+        "qualified_utc_4q": "2028-11-05T00:36:30Z",
+        "periods_after_4q": "1",
+        "capacity_after_4q_fil": "85815.315704014581375733",
+        "positive_promoted_periods_4q": "1",
+        "first_promoted_epoch_4q": "8643193",
+        "first_promoted_utc_4q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_4q_fil": "83607.034162010277630729",
+        "remaining_host_4q_fil": "75246.330745882591822589",
+        "promoted_10pct_4q_fil": "8360.703416127685808140",
+        "qualified_epoch_2q": "8097085",
+        "qualified_utc_2q": "2028-05-06T09:42:30Z",
+        "periods_after_2q": "3",
+        "capacity_after_2q_fil": "261893.340810342293716822",
+        "positive_promoted_periods_2q": "3",
+        "first_promoted_epoch_2q": "8117245",
+        "first_promoted_utc_2q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_2q_fil": "259685.059267012348224470",
+        "remaining_host_2q_fil": "233716.553340650528876176",
+        "promoted_10pct_2q_fil": "25968.505926361819348294",
+        "period_1_fil": "88039.012553086848231006",
+        "period_2_fil": "88039.012553117651406800",
+        "period_3_fil": "88039.012553148454582597",
+        "period_4_fil": "88039.012553179257758492",
+        "period_5_fil": "85815.315704014581375733",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "4",
+        "scenario": "q6_miss",
+        "measured_start_epoch": "7259202",
+        "reporting_start_epoch": "7522176",
+        "check_epoch": "7550976",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7571136",
+        "register_epoch": "7550977",
+        "first_eligible_epoch": "7571137",
+        "first_eligible_utc": "2027-11-05T18:48:30Z",
+        "funded_periods": "6",
+        "total_capacity_fil": "946739.345917648455428399",
+        "qualified_epoch_4q": "8623033",
+        "qualified_utc_4q": "2028-11-05T00:36:30Z",
+        "periods_after_4q": "2",
+        "capacity_after_4q_fil": "342422.423822944283861813",
+        "positive_promoted_periods_4q": "2",
+        "first_promoted_epoch_4q": "8643193",
+        "first_promoted_utc_4q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_4q_fil": "330378.171546859126282495",
+        "remaining_host_4q_fil": "297340.354392246555733946",
+        "promoted_10pct_4q_fil": "33037.817154612570548549",
+        "qualified_epoch_2q": "8097085",
+        "qualified_utc_2q": "2028-05-06T09:42:30Z",
+        "periods_after_2q": "4",
+        "capacity_after_2q_fil": "770660.832916070241462528",
+        "positive_promoted_periods_2q": "4",
+        "first_promoted_epoch_2q": "8117245",
+        "first_promoted_utc_2q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_2q_fil": "758616.580639095932434006",
+        "remaining_host_2q_fil": "682754.922575438456824031",
+        "promoted_10pct_2q_fil": "75861.658063657475609975",
+        "period_1_fil": "88039.012553086848231006",
+        "period_2_fil": "88039.500448491365734865",
+        "period_3_fil": "214119.204546550444650838",
+        "period_4_fil": "214119.204546575512949877",
+        "period_5_fil": "214119.113711166289887541",
+        "period_6_fil": "128303.310111777993974272",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "4",
+        "scenario": "q4_miss",
+        "measured_start_epoch": "7259202",
+        "reporting_start_epoch": "7522176",
+        "check_epoch": "7550976",
+        "launch_gate_passed": "False",
+        "step_hold_end_epoch": "",
+        "register_epoch": "7550977",
+        "first_eligible_epoch": "7571137",
+        "first_eligible_utc": "2027-11-05T18:48:30Z",
+        "funded_periods": "6",
+        "total_capacity_fil": "1198899.242009095925867086",
+        "qualified_epoch_4q": "8623033",
+        "qualified_utc_4q": "2028-11-05T00:36:30Z",
+        "periods_after_4q": "2",
+        "capacity_after_4q_fil": "342422.423822944283861813",
+        "positive_promoted_periods_4q": "2",
+        "first_promoted_epoch_4q": "8643193",
+        "first_promoted_utc_4q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_4q_fil": "330378.171546859126282495",
+        "remaining_host_4q_fil": "297340.354392246555733946",
+        "promoted_10pct_4q_fil": "33037.817154612570548549",
+        "qualified_epoch_2q": "8097085",
+        "qualified_utc_2q": "2028-05-06T09:42:30Z",
+        "periods_after_2q": "4",
+        "capacity_after_2q_fil": "770660.832916070241462528",
+        "positive_promoted_periods_2q": "4",
+        "first_promoted_epoch_2q": "8117245",
+        "first_promoted_utc_2q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_2q_fil": "758616.580639095932434006",
+        "remaining_host_2q_fil": "682754.922575438456824031",
+        "promoted_10pct_2q_fil": "75861.658063657475609975",
+        "period_1_fil": "214119.204546500308052760",
+        "period_2_fil": "214119.204546525376351798",
+        "period_3_fil": "214119.204546550444650838",
+        "period_4_fil": "214119.204546575512949877",
+        "period_5_fil": "214119.113711166289887541",
+        "period_6_fil": "128303.310111777993974272",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "4",
+        "scenario": "slow_adoption_2_misses",
+        "measured_start_epoch": "7259202",
+        "reporting_start_epoch": "7522176",
+        "check_epoch": "7550976",
+        "launch_gate_passed": "False",
+        "step_hold_end_epoch": "",
+        "register_epoch": "7550977",
+        "first_eligible_epoch": "7571137",
+        "first_eligible_utc": "2027-11-05T18:48:30Z",
+        "funded_periods": "7",
+        "total_capacity_fil": "1582972.012426583054839443",
+        "qualified_epoch_4q": "8623033",
+        "qualified_utc_4q": "2028-11-05T00:36:30Z",
+        "periods_after_4q": "3",
+        "capacity_after_4q_fil": "641518.014245011113381499",
+        "positive_promoted_periods_4q": "3",
+        "first_promoted_epoch_4q": "8643193",
+        "first_promoted_utc_4q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_4q_fil": "621846.072776849405315072",
+        "remaining_host_4q_fil": "559661.465499164465293384",
+        "promoted_10pct_4q_fil": "62184.607277684940021688",
+        "qualified_epoch_2q": "8097085",
+        "qualified_utc_2q": "2028-05-06T09:42:30Z",
+        "periods_after_2q": "5",
+        "capacity_after_2q_fil": "1154733.206273617947116791",
+        "positive_promoted_periods_2q": "5",
+        "first_promoted_epoch_2q": "8117245",
+        "first_promoted_utc_2q": "2028-05-13T09:42:30Z",
+        "pool_after_promotion_2q_fil": "1135061.264805456238524416",
+        "remaining_host_2q_fil": "1021555.138324910615602552",
+        "promoted_10pct_2q_fil": "113506.126480545622921864",
+        "period_1_fil": "214119.204546500308052760",
+        "period_2_fil": "214119.601606464799669892",
+        "period_3_fil": "256607.596014303416867646",
+        "period_4_fil": "256607.596014303416867646",
+        "period_5_fil": "256607.596014303416867646",
+        "period_6_fil": "256607.108118929702539581",
+        "period_7_fil": "128303.310111777993974272",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "5",
+        "scenario": "all_pass",
+        "measured_start_epoch": "7522176",
+        "reporting_start_epoch": "7785150",
+        "check_epoch": "7813950",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7834110",
+        "register_epoch": "7813951",
+        "first_eligible_epoch": "7834111",
+        "first_eligible_utc": "2028-02-05T02:15:30Z",
+        "funded_periods": "4",
+        "total_capacity_fil": "349932.353363459945123622",
+        "qualified_epoch_4q": "8886007",
+        "qualified_utc_4q": "2029-02-04T08:03:30Z",
+        "periods_after_4q": "0",
+        "capacity_after_4q_fil": "0.000000000000000000",
+        "positive_promoted_periods_4q": "0",
+        "first_promoted_epoch_4q": "",
+        "first_promoted_utc_4q": "",
+        "pool_after_promotion_4q_fil": "0.000000000000000000",
+        "remaining_host_4q_fil": "0.000000000000000000",
+        "promoted_10pct_4q_fil": "0.000000000000000000",
+        "qualified_epoch_2q": "8360059",
+        "qualified_utc_2q": "2028-08-05T17:09:30Z",
+        "periods_after_2q": "2",
+        "capacity_after_2q_fil": "173854.328257193839134225",
+        "positive_promoted_periods_2q": "2",
+        "first_promoted_epoch_2q": "8380219",
+        "first_promoted_utc_2q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_2q_fil": "171646.046714536346179074",
+        "remaining_host_2q_fil": "154481.442043287164599533",
+        "promoted_10pct_2q_fil": "17164.604671249181579541",
+        "period_1_fil": "88039.012553117651406800",
+        "period_2_fil": "88039.012553148454582597",
+        "period_3_fil": "88039.012553179257758492",
+        "period_4_fil": "85815.315704014581375733",
+        "period_5_fil": "0.000000000000000000",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "5",
+        "scenario": "q6_miss",
+        "measured_start_epoch": "7522176",
+        "reporting_start_epoch": "7785150",
+        "check_epoch": "7813950",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7834110",
+        "register_epoch": "7813951",
+        "first_eligible_epoch": "7834111",
+        "first_eligible_utc": "2028-02-05T02:15:30Z",
+        "funded_periods": "5",
+        "total_capacity_fil": "858700.333364561607197393",
+        "qualified_epoch_4q": "8886007",
+        "qualified_utc_4q": "2029-02-04T08:03:30Z",
+        "periods_after_4q": "1",
+        "capacity_after_4q_fil": "128303.310111777993974272",
+        "positive_promoted_periods_4q": "1",
+        "first_promoted_epoch_4q": "8906167",
+        "first_promoted_utc_4q": "2029-02-11T08:03:30Z",
+        "pool_after_promotion_4q_fil": "118467.339377697140204032",
+        "remaining_host_4q_fil": "106620.605439927426280754",
+        "promoted_10pct_4q_fil": "11846.733937769713923278",
+        "qualified_epoch_2q": "8360059",
+        "qualified_utc_2q": "2028-08-05T17:09:30Z",
+        "periods_after_2q": "3",
+        "capacity_after_2q_fil": "556541.628369519796811690",
+        "positive_promoted_periods_2q": "3",
+        "first_promoted_epoch_2q": "8380219",
+        "first_promoted_utc_2q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_2q_fil": "544497.376092990063566332",
+        "remaining_host_2q_fil": "490047.638483853787483934",
+        "promoted_10pct_2q_fil": "54449.737609136276082398",
+        "period_1_fil": "88039.500448491365734865",
+        "period_2_fil": "214119.204546550444650838",
+        "period_3_fil": "214119.204546575512949877",
+        "period_4_fil": "214119.113711166289887541",
+        "period_5_fil": "128303.310111777993974272",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "5",
+        "scenario": "q4_miss",
+        "measured_start_epoch": "7522176",
+        "reporting_start_epoch": "7785150",
+        "check_epoch": "7813950",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7834110",
+        "register_epoch": "7813951",
+        "first_eligible_epoch": "7834111",
+        "first_eligible_utc": "2028-02-05T02:15:30Z",
+        "funded_periods": "5",
+        "total_capacity_fil": "984780.037462595617814326",
+        "qualified_epoch_4q": "8886007",
+        "qualified_utc_4q": "2029-02-04T08:03:30Z",
+        "periods_after_4q": "1",
+        "capacity_after_4q_fil": "128303.310111777993974272",
+        "positive_promoted_periods_4q": "1",
+        "first_promoted_epoch_4q": "8906167",
+        "first_promoted_utc_4q": "2029-02-11T08:03:30Z",
+        "pool_after_promotion_4q_fil": "118467.339377697140204032",
+        "remaining_host_4q_fil": "106620.605439927426280754",
+        "promoted_10pct_4q_fil": "11846.733937769713923278",
+        "qualified_epoch_2q": "8360059",
+        "qualified_utc_2q": "2028-08-05T17:09:30Z",
+        "periods_after_2q": "3",
+        "capacity_after_2q_fil": "556541.628369519796811690",
+        "positive_promoted_periods_2q": "3",
+        "first_promoted_epoch_2q": "8380219",
+        "first_promoted_utc_2q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_2q_fil": "544497.376092990063566332",
+        "remaining_host_2q_fil": "490047.638483853787483934",
+        "promoted_10pct_2q_fil": "54449.737609136276082398",
+        "period_1_fil": "214119.204546525376351798",
+        "period_2_fil": "214119.204546550444650838",
+        "period_3_fil": "214119.204546575512949877",
+        "period_4_fil": "214119.113711166289887541",
+        "period_5_fil": "128303.310111777993974272",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "5",
+        "scenario": "slow_adoption_2_misses",
+        "measured_start_epoch": "7522176",
+        "reporting_start_epoch": "7785150",
+        "check_epoch": "7813950",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "7834110",
+        "register_epoch": "7813951",
+        "first_eligible_epoch": "7834111",
+        "first_eligible_utc": "2028-02-05T02:15:30Z",
+        "funded_periods": "6",
+        "total_capacity_fil": "1368852.807880082746786683",
+        "qualified_epoch_4q": "8886007",
+        "qualified_utc_4q": "2029-02-04T08:03:30Z",
+        "periods_after_4q": "2",
+        "capacity_after_4q_fil": "384910.418230707696513853",
+        "positive_promoted_periods_4q": "2",
+        "first_promoted_epoch_4q": "8906167",
+        "first_promoted_utc_4q": "2029-02-11T08:03:30Z",
+        "pool_after_promotion_4q_fil": "365238.476762545988710400",
+        "remaining_host_4q_fil": "328714.629086291390138800",
+        "promoted_10pct_4q_fil": "36523.847676254598571600",
+        "qualified_epoch_2q": "8360059",
+        "qualified_utc_2q": "2028-08-05T17:09:30Z",
+        "periods_after_2q": "4",
+        "capacity_after_2q_fil": "898125.610259314530249145",
+        "positive_promoted_periods_2q": "4",
+        "first_promoted_epoch_2q": "8380219",
+        "first_promoted_utc_2q": "2028-08-12T17:09:30Z",
+        "pool_after_promotion_2q_fil": "878453.668791152821919744",
+        "remaining_host_2q_fil": "790608.301912037540447968",
+        "promoted_10pct_2q_fil": "87845.366879115281471776",
+        "period_1_fil": "214119.601606464799669892",
+        "period_2_fil": "256607.596014303416867646",
+        "period_3_fil": "256607.596014303416867646",
+        "period_4_fil": "256607.596014303416867646",
+        "period_5_fil": "256607.108118929702539581",
+        "period_6_fil": "128303.310111777993974272",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "6",
+        "scenario": "all_pass",
+        "measured_start_epoch": "7785150",
+        "reporting_start_epoch": "8048124",
+        "check_epoch": "8076924",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "8097084",
+        "register_epoch": "8076925",
+        "first_eligible_epoch": "8097085",
+        "first_eligible_utc": "2028-05-06T09:42:30Z",
+        "funded_periods": "3",
+        "total_capacity_fil": "261893.340810342293716822",
+        "qualified_epoch_4q": "",
+        "qualified_utc_4q": "",
+        "periods_after_4q": "0",
+        "capacity_after_4q_fil": "0.000000000000000000",
+        "positive_promoted_periods_4q": "0",
+        "first_promoted_epoch_4q": "",
+        "first_promoted_utc_4q": "",
+        "pool_after_promotion_4q_fil": "0.000000000000000000",
+        "remaining_host_4q_fil": "0.000000000000000000",
+        "promoted_10pct_4q_fil": "0.000000000000000000",
+        "qualified_epoch_2q": "8623033",
+        "qualified_utc_2q": "2028-11-05T00:36:30Z",
+        "periods_after_2q": "1",
+        "capacity_after_2q_fil": "85815.315704014581375733",
+        "positive_promoted_periods_2q": "1",
+        "first_promoted_epoch_2q": "8643193",
+        "first_promoted_utc_2q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_2q_fil": "83607.034162010277630729",
+        "remaining_host_2q_fil": "75246.330745882591822589",
+        "promoted_10pct_2q_fil": "8360.703416127685808140",
+        "period_1_fil": "88039.012553148454582597",
+        "period_2_fil": "88039.012553179257758492",
+        "period_3_fil": "85815.315704014581375733",
+        "period_4_fil": "0.000000000000000000",
+        "period_5_fil": "0.000000000000000000",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "6",
+        "scenario": "q6_miss",
+        "measured_start_epoch": "7785150",
+        "reporting_start_epoch": "8048124",
+        "check_epoch": "8076924",
+        "launch_gate_passed": "False",
+        "step_hold_end_epoch": "",
+        "register_epoch": "8076925",
+        "first_eligible_epoch": "8097085",
+        "first_eligible_utc": "2028-05-06T09:42:30Z",
+        "funded_periods": "4",
+        "total_capacity_fil": "770660.832916070241462528",
+        "qualified_epoch_4q": "9148981",
+        "qualified_utc_4q": "2029-05-06T15:30:30Z",
+        "periods_after_4q": "0",
+        "capacity_after_4q_fil": "0.000000000000000000",
+        "positive_promoted_periods_4q": "0",
+        "first_promoted_epoch_4q": "",
+        "first_promoted_utc_4q": "",
+        "pool_after_promotion_4q_fil": "0.000000000000000000",
+        "remaining_host_4q_fil": "0.000000000000000000",
+        "promoted_10pct_4q_fil": "0.000000000000000000",
+        "qualified_epoch_2q": "8623033",
+        "qualified_utc_2q": "2028-11-05T00:36:30Z",
+        "periods_after_2q": "2",
+        "capacity_after_2q_fil": "342422.423822944283861813",
+        "positive_promoted_periods_2q": "2",
+        "first_promoted_epoch_2q": "8643193",
+        "first_promoted_utc_2q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_2q_fil": "330378.171546859126282495",
+        "remaining_host_2q_fil": "297340.354392246555733946",
+        "promoted_10pct_2q_fil": "33037.817154612570548549",
+        "period_1_fil": "214119.204546550444650838",
+        "period_2_fil": "214119.204546575512949877",
+        "period_3_fil": "214119.113711166289887541",
+        "period_4_fil": "128303.310111777993974272",
+        "period_5_fil": "0.000000000000000000",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "6",
+        "scenario": "q4_miss",
+        "measured_start_epoch": "7785150",
+        "reporting_start_epoch": "8048124",
+        "check_epoch": "8076924",
+        "launch_gate_passed": "True",
+        "step_hold_end_epoch": "8097084",
+        "register_epoch": "8076925",
+        "first_eligible_epoch": "8097085",
+        "first_eligible_utc": "2028-05-06T09:42:30Z",
+        "funded_periods": "4",
+        "total_capacity_fil": "770660.832916070241462528",
+        "qualified_epoch_4q": "9148981",
+        "qualified_utc_4q": "2029-05-06T15:30:30Z",
+        "periods_after_4q": "0",
+        "capacity_after_4q_fil": "0.000000000000000000",
+        "positive_promoted_periods_4q": "0",
+        "first_promoted_epoch_4q": "",
+        "first_promoted_utc_4q": "",
+        "pool_after_promotion_4q_fil": "0.000000000000000000",
+        "remaining_host_4q_fil": "0.000000000000000000",
+        "promoted_10pct_4q_fil": "0.000000000000000000",
+        "qualified_epoch_2q": "8623033",
+        "qualified_utc_2q": "2028-11-05T00:36:30Z",
+        "periods_after_2q": "2",
+        "capacity_after_2q_fil": "342422.423822944283861813",
+        "positive_promoted_periods_2q": "2",
+        "first_promoted_epoch_2q": "8643193",
+        "first_promoted_utc_2q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_2q_fil": "330378.171546859126282495",
+        "remaining_host_2q_fil": "297340.354392246555733946",
+        "promoted_10pct_2q_fil": "33037.817154612570548549",
+        "period_1_fil": "214119.204546550444650838",
+        "period_2_fil": "214119.204546575512949877",
+        "period_3_fil": "214119.113711166289887541",
+        "period_4_fil": "128303.310111777993974272",
+        "period_5_fil": "0.000000000000000000",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      },
+      {
+        "launch_check": "6",
+        "scenario": "slow_adoption_2_misses",
+        "measured_start_epoch": "7785150",
+        "reporting_start_epoch": "8048124",
+        "check_epoch": "8076924",
+        "launch_gate_passed": "False",
+        "step_hold_end_epoch": "",
+        "register_epoch": "8076925",
+        "first_eligible_epoch": "8097085",
+        "first_eligible_utc": "2028-05-06T09:42:30Z",
+        "funded_periods": "5",
+        "total_capacity_fil": "1154733.206273617947116791",
+        "qualified_epoch_4q": "9148981",
+        "qualified_utc_4q": "2029-05-06T15:30:30Z",
+        "periods_after_4q": "1",
+        "capacity_after_4q_fil": "128303.310111777993974272",
+        "positive_promoted_periods_4q": "1",
+        "first_promoted_epoch_4q": "9169141",
+        "first_promoted_utc_4q": "2029-05-13T15:30:30Z",
+        "pool_after_promotion_4q_fil": "118467.339377697140204032",
+        "remaining_host_4q_fil": "106620.605439927426280754",
+        "promoted_10pct_4q_fil": "11846.733937769713923278",
+        "qualified_epoch_2q": "8623033",
+        "qualified_utc_2q": "2028-11-05T00:36:30Z",
+        "periods_after_2q": "3",
+        "capacity_after_2q_fil": "641518.014245011113381499",
+        "positive_promoted_periods_2q": "3",
+        "first_promoted_epoch_2q": "8643193",
+        "first_promoted_utc_2q": "2028-11-12T00:36:30Z",
+        "pool_after_promotion_2q_fil": "621846.072776849405315072",
+        "remaining_host_2q_fil": "559661.465499164465293384",
+        "promoted_10pct_2q_fil": "62184.607277684940021688",
+        "period_1_fil": "256607.596014303416867646",
+        "period_2_fil": "256607.596014303416867646",
+        "period_3_fil": "256607.596014303416867646",
+        "period_4_fil": "256607.108118929702539581",
+        "period_5_fil": "128303.310111777993974272",
+        "period_6_fil": "0.000000000000000000",
+        "period_7_fil": "0.000000000000000000",
+        "period_8_fil": "0.000000000000000000",
+        "period_9_fil": "0.000000000000000000",
+        "period_10_fil": "0.000000000000000000",
+        "period_11_fil": "0.000000000000000000",
+        "period_12_fil": "0.000000000000000000"
+      }
+    ],
+    "laundering": [
+      {
+        "gate": "10% to 15%",
+        "target_usd": "3500.0",
+        "share_of_one_quarter": "0.090143"
+      },
+      {
+        "gate": "15% to 20%",
+        "target_usd": "9450.0",
+        "share_of_one_quarter": "0.243387"
+      },
+      {
+        "gate": "20% to 25%",
+        "target_usd": "25515.0",
+        "share_of_one_quarter": "0.657145"
+      },
+      {
+        "gate": "25% to 30%",
+        "target_usd": "68890.5",
+        "share_of_one_quarter": "1.774291"
+      },
+      {
+        "gate": "30% to 35%",
+        "target_usd": "186004.35",
+        "share_of_one_quarter": "4.790586"
+      },
+      {
+        "gate": "35% to 40%",
+        "target_usd": "502211.745",
+        "share_of_one_quarter": "12.934583"
+      },
+      {
+        "gate": "40% to 45%",
+        "target_usd": "1355971.7115",
+        "share_of_one_quarter": "34.923374"
+      },
+      {
+        "gate": "45% to 50%",
+        "target_usd": "3661123.62105",
+        "share_of_one_quarter": "94.29311"
+      }
+    ],
+    "live": {
+      "taken_at": "2026-12-27T19:56:54Z",
+      "fil_usd": 0.441021,
+      "reward_per_epoch_fil": 19.515814948573123,
+      "one_point_per_quarter_fil": 51321.51920286068,
+      "one_point_per_quarter_usd": 22633.867720364822,
+      "service_accrued_fil": 268360.7716285341,
+      "service_predicted_fil": 268586.7540741991,
+      "service_gap_pct": 0.08420844980199238,
+      "w2_observed": 0.08771153870352628,
+      "w2_model": 0.0877116178785826,
+      "volume_usd": 103341.78,
+      "fees_usd": 516.709155,
+      "fee_capped_payout_usd": 439.20278175,
+      "fee_capped_payout_points": 0.025572927495171864,
+      "service_usd_per_dollar_settled": 1.1452554413557394,
+      "volume_needed_for_one_point_usd": 5325615.934203487,
+      "payers": 2
+    },
+    "market": [
+      {
+        "rule": "Share of volume",
+        "honest_p10": "0.00946",
+        "honest_median": "0.11112",
+        "honest_p90": "0.480049",
+        "leaked_p10": "0.397832",
+        "leaked_median": "0.747861",
+        "leaked_p90": "0.914279",
+        "honest_fil_median": "232187.889701",
+        "leaked_fil_median": "1422781.912987",
+        "budget_fil_median": "2052859.792324",
+        "honest_receipts_at_horizon_fil_median": "232187.889701",
+        "honest_escrow_at_horizon_fil_median": "0.0",
+        "honest_receipts_fil_median": "232187.889701",
+        "fake_grants_fil_median": "1662616.247743",
+        "fake_receipts_at_horizon_fil_median": "1422781.912987",
+        "fake_escrow_at_horizon_fil_median": "0.0",
+        "escrow_after_tail_fil_median": "0.0",
+        "unused_fil_median": "0.0",
+        "forfeited_fil_median": "238470.910712",
+        "burn_fil_median": "238470.910712",
+        "forgone_burn_fil_median": "1776249.745358",
+        "fil_committed_median": "0.0",
+        "support_per_dollar_median": "0.215569"
+      },
+      {
+        "rule": "Share of locked FIL",
+        "honest_p10": "0.084774",
+        "honest_median": "0.207022",
+        "honest_p90": "0.542149",
+        "leaked_p10": "0.349861",
+        "leaked_median": "0.663827",
+        "leaked_p90": "0.824244",
+        "honest_fil_median": "408940.94713",
+        "leaked_fil_median": "1280551.086541",
+        "budget_fil_median": "2052859.792324",
+        "honest_receipts_at_horizon_fil_median": "408940.94713",
+        "honest_escrow_at_horizon_fil_median": "0.0",
+        "honest_receipts_fil_median": "408940.94713",
+        "fake_grants_fil_median": "1513231.512286",
+        "fake_receipts_at_horizon_fil_median": "1280551.086541",
+        "fake_escrow_at_horizon_fil_median": "0.0",
+        "escrow_after_tail_fil_median": "0.0",
+        "unused_fil_median": "0.0",
+        "forfeited_fil_median": "207860.082918",
+        "burn_fil_median": "207860.082918",
+        "forgone_burn_fil_median": "1803306.550424",
+        "fil_committed_median": "2976092.644217",
+        "support_per_dollar_median": "0.396077"
+      },
+      {
+        "rule": "Fees x clients score",
+        "honest_p10": "0.20958",
+        "honest_median": "0.413414",
+        "honest_p90": "0.627981",
+        "leaked_p10": "0.188211",
+        "leaked_median": "0.440223",
+        "leaked_p90": "0.662426",
+        "honest_fil_median": "796434.560295",
+        "leaked_fil_median": "844471.850122",
+        "budget_fil_median": "2052859.792324",
+        "honest_receipts_at_horizon_fil_median": "796434.560295",
+        "honest_escrow_at_horizon_fil_median": "0.0",
+        "honest_receipts_fil_median": "796434.560295",
+        "fake_grants_fil_median": "1005262.734462",
+        "fake_receipts_at_horizon_fil_median": "844471.850122",
+        "fake_escrow_at_horizon_fil_median": "0.0",
+        "escrow_after_tail_fil_median": "0.0",
+        "unused_fil_median": "97095.395284",
+        "forfeited_fil_median": "147178.997015",
+        "burn_fil_median": "271882.358625",
+        "forgone_burn_fil_median": "1726664.319505",
+        "fil_committed_median": "0.0",
+        "support_per_dollar_median": "0.73292"
+      },
+      {
+        "rule": "Capped at fees burned",
+        "honest_p10": "0.001453",
+        "honest_median": "0.003751",
+        "honest_p90": "0.008323",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_fil_median": "7297.008867",
+        "leaked_fil_median": "0.0",
+        "budget_fil_median": "2052859.792324",
+        "honest_receipts_at_horizon_fil_median": "7297.008867",
+        "honest_escrow_at_horizon_fil_median": "0.0",
+        "honest_receipts_fil_median": "7297.008867",
+        "fake_grants_fil_median": "0.0",
+        "fake_receipts_at_horizon_fil_median": "0.0",
+        "fake_escrow_at_horizon_fil_median": "0.0",
+        "escrow_after_tail_fil_median": "0.0",
+        "unused_fil_median": "2043766.629209",
+        "forfeited_fil_median": "0.0",
+        "burn_fil_median": "2043766.629209",
+        "forgone_burn_fil_median": "7297.008867",
+        "fil_committed_median": "0.0",
+        "support_per_dollar_median": "0.00425"
+      },
+      {
+        "rule": "Backed streams",
+        "honest_p10": "0.095876",
+        "honest_median": "0.176825",
+        "honest_p90": "0.288648",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_fil_median": "340817.236625",
+        "leaked_fil_median": "0.0",
+        "budget_fil_median": "2052859.792324",
+        "honest_receipts_at_horizon_fil_median": "323842.916738",
+        "honest_escrow_at_horizon_fil_median": "0.0",
+        "honest_receipts_fil_median": "340817.236625",
+        "fake_grants_fil_median": "0.0",
+        "fake_receipts_at_horizon_fil_median": "0.0",
+        "fake_escrow_at_horizon_fil_median": "0.0",
+        "escrow_after_tail_fil_median": "0.0",
+        "unused_fil_median": "1668619.301177",
+        "forfeited_fil_median": "0.0",
+        "burn_fil_median": "1668619.301177",
+        "forgone_burn_fil_median": "340817.236625",
+        "fil_committed_median": "156515.582347",
+        "support_per_dollar_median": "0.252188"
+      }
+    ],
+    "operator_economics": [
+      {
+        "case": "one_grant",
+        "apr": "0.055",
+        "quarter_rate": "0.01375",
+        "grant_fil": "1",
+        "principal_fil": "5.555556",
+        "deposit_epoch": "7834111",
+        "upfront_epoch": "8097085",
+        "escrow_release_epoch": "8623033",
+        "principal_refund_epoch": "8623033",
+        "delayed_refund_epoch": "8886007",
+        "steady_support_fil": "0.901611",
+        "npv_fil": "0.742168",
+        "npv_plus_1q_fil": "0.66984",
+        "volume_usd": "",
+        "pool_fil": "",
+        "opening_floor_fil": "",
+        "price_at_setting_usd": "",
+        "price_at_release_usd": "",
+        "gross_usd": "",
+        "realized_usd": "",
+        "principal_at_setting_usd": "",
+        "principal_at_release_usd": "",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "one_grant",
+        "apr": "0.1",
+        "quarter_rate": "0.025",
+        "grant_fil": "1",
+        "principal_fil": "5.555556",
+        "deposit_epoch": "7834111",
+        "upfront_epoch": "8097085",
+        "escrow_release_epoch": "8623033",
+        "principal_refund_epoch": "8623033",
+        "delayed_refund_epoch": "8886007",
+        "steady_support_fil": "0.821111",
+        "npv_fil": "0.541332",
+        "npv_plus_1q_fil": "0.415505",
+        "volume_usd": "",
+        "pool_fil": "",
+        "opening_floor_fil": "",
+        "price_at_setting_usd": "",
+        "price_at_release_usd": "",
+        "gross_usd": "",
+        "realized_usd": "",
+        "principal_at_setting_usd": "",
+        "principal_at_release_usd": "",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "one_grant",
+        "apr": "0.2",
+        "quarter_rate": "0.05",
+        "grant_fil": "1",
+        "principal_fil": "5.555556",
+        "deposit_epoch": "7834111",
+        "upfront_epoch": "8097085",
+        "escrow_release_epoch": "8623033",
+        "principal_refund_epoch": "8623033",
+        "delayed_refund_epoch": "8886007",
+        "steady_support_fil": "0.642222",
+        "npv_fil": "0.125088",
+        "npv_plus_1q_fil": "-0.10344",
+        "volume_usd": "",
+        "pool_fil": "",
+        "opening_floor_fil": "",
+        "price_at_setting_usd": "",
+        "price_at_release_usd": "",
+        "gross_usd": "",
+        "realized_usd": "",
+        "principal_at_setting_usd": "",
+        "principal_at_release_usd": "",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "grant_setting",
+        "apr": "",
+        "quarter_rate": "",
+        "grant_fil": "9069.862886347815636897",
+        "principal_fil": "60000",
+        "deposit_epoch": "",
+        "upfront_epoch": "",
+        "escrow_release_epoch": "",
+        "principal_refund_epoch": "",
+        "delayed_refund_epoch": "",
+        "steady_support_fil": "",
+        "npv_fil": "",
+        "npv_plus_1q_fil": "",
+        "volume_usd": "8000",
+        "pool_fil": "88039",
+        "opening_floor_fil": "100",
+        "price_at_setting_usd": "0.441021",
+        "price_at_release_usd": "0.441021",
+        "gross_usd": "4000.00",
+        "realized_usd": "4000.00",
+        "principal_at_setting_usd": "26461.26",
+        "principal_at_release_usd": "26461.26",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "grant_setting",
+        "apr": "",
+        "quarter_rate": "",
+        "grant_fil": "10800",
+        "principal_fil": "60000",
+        "deposit_epoch": "",
+        "upfront_epoch": "",
+        "escrow_release_epoch": "",
+        "principal_refund_epoch": "",
+        "delayed_refund_epoch": "",
+        "steady_support_fil": "",
+        "npv_fil": "",
+        "npv_plus_1q_fil": "",
+        "volume_usd": "8000",
+        "pool_fil": "88039",
+        "opening_floor_fil": "100",
+        "price_at_setting_usd": "0.220510",
+        "price_at_release_usd": "0.22051",
+        "gross_usd": "2381.51",
+        "realized_usd": "2381.51",
+        "principal_at_setting_usd": "13230.60",
+        "principal_at_release_usd": "13230.60",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "grant_setting",
+        "apr": "",
+        "quarter_rate": "",
+        "grant_fil": "10800",
+        "principal_fil": "60000",
+        "deposit_epoch": "",
+        "upfront_epoch": "",
+        "escrow_release_epoch": "",
+        "principal_refund_epoch": "",
+        "delayed_refund_epoch": "",
+        "steady_support_fil": "",
+        "npv_fil": "",
+        "npv_plus_1q_fil": "",
+        "volume_usd": "8000",
+        "pool_fil": "88039",
+        "opening_floor_fil": "100",
+        "price_at_setting_usd": "0.088204",
+        "price_at_release_usd": "0.088204",
+        "gross_usd": "952.60",
+        "realized_usd": "952.60",
+        "principal_at_setting_usd": "5292.24",
+        "principal_at_release_usd": "5292.24",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "mid_quarter_50pct_drop",
+        "apr": "",
+        "quarter_rate": "",
+        "grant_fil": "9069.862886347815636897",
+        "principal_fil": "60000",
+        "deposit_epoch": "",
+        "upfront_epoch": "",
+        "escrow_release_epoch": "",
+        "principal_refund_epoch": "",
+        "delayed_refund_epoch": "",
+        "steady_support_fil": "",
+        "npv_fil": "",
+        "npv_plus_1q_fil": "",
+        "volume_usd": "8000",
+        "pool_fil": "88039",
+        "opening_floor_fil": "100",
+        "price_at_setting_usd": "0.441021",
+        "price_at_release_usd": "0.2205105",
+        "gross_usd": "4000.00",
+        "realized_usd": "2400.00",
+        "principal_at_setting_usd": "26461.26",
+        "principal_at_release_usd": "13230.63",
+        "unique_tx_log_pairs": "",
+        "payers": "",
+        "top_payer_pct": "",
+        "settlement_axlUSDC": "",
+        "last_payment_epoch": "",
+        "nominal_fees_usd": "",
+        "hypothetical_85pct_fees_usd": ""
+      },
+      {
+        "case": "q1_to_date",
+        "apr": "",
+        "quarter_rate": "",
+        "grant_fil": "",
+        "principal_fil": "",
+        "deposit_epoch": "",
+        "upfront_epoch": "",
+        "escrow_release_epoch": "",
+        "principal_refund_epoch": "",
+        "delayed_refund_epoch": "",
+        "steady_support_fil": "",
+        "npv_fil": "",
+        "npv_plus_1q_fil": "",
+        "volume_usd": "103341.78",
+        "pool_fil": "",
+        "opening_floor_fil": "",
+        "price_at_setting_usd": "",
+        "price_at_release_usd": "",
+        "gross_usd": "",
+        "realized_usd": "",
+        "principal_at_setting_usd": "",
+        "principal_at_release_usd": "",
+        "unique_tx_log_pairs": "514",
+        "payers": "2",
+        "top_payer_pct": "99.654997",
+        "settlement_axlUSDC": "103341.786519",
+        "last_payment_epoch": "6667046",
+        "nominal_fees_usd": "516.709155",
+        "hypothetical_85pct_fees_usd": "439.20"
+      }
+    ],
+    "parameters": {
+      "snapshot_utc": "2026-12-27T19:56:54Z",
+      "solstice_revision": "7fb7b4eda6d0718dcad70f0603af5484d144a966",
+      "calibration_input": "calibration/q1_counted.csv",
+      "payment_projection": "Quarter 1, axlUSDC, transaction/log deduplication, local ordinals for transactions and payers.",
+      "payment_window": {
+        "quarter": 1,
+        "exclude_after_epoch": 6669823,
+        "asset": "axlUSDC",
+        "usd_per_token": 1,
+        "nominal_fee_benchmark": 0.85
+      },
+      "reward_attofil_per_epoch": "19515814948573122590",
+      "calendar": {
+        "activation": 6470280,
+        "seconds_per_epoch": 30,
+        "mainnet_epochs_per_quarter": 262974,
+        "calibration_epochs_per_quarter": 2880,
+        "mainnet_days_per_quarter": 91.31041666666667,
+        "calibration_days_per_quarter": 1.0,
+        "post": 8640,
+        "verification": 20160,
+        "hold": 20160
+      },
+      "capacity": {
+        "launch_check": 5,
+        "launch_checks": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "misses": {
+          "all_pass": [],
+          "q6_miss": [
+            6
+          ],
+          "q4_miss": [
+            4
+          ],
+          "slow_adoption_2_misses": [
+            4,
+            6
+          ]
+        },
+        "periods": 12,
+        "rho_bps": 5000,
+        "cap_wad": "50000000000000000",
+        "denominator": "1000000000000000000",
+        "qualification_periods": [
+          4,
+          2
+        ],
+        "promoted_share_bps": 1000,
+        "timing": "Earliest registration at check + 1. Full periods from hold expiry. A second hold follows qualification."
+      },
+      "market": {
+        "runs": 1000,
+        "seed": 5,
+        "sensitivity_runs": 200,
+        "assumptions": {
+          "gate_pass": 0.6,
+          "honest_at_start": 3,
+          "honest_arrivals": 0.75,
+          "first_volume_median": 8000.0,
+          "first_volume_sigma": 1.0,
+          "growth_mean": 0.12,
+          "growth_sigma": 0.3,
+          "failure": 0.08,
+          "backing_median": 60000.0,
+          "backing_sigma": 0.7,
+          "honest_lock": 100000.0,
+          "fake_chances": 0.75
+        },
+        "quarterly_cost": 0.025,
+        "recovery_fil": 25.0,
+        "design": {
+          "assumed_detection": 0.15,
+          "match": 0.5,
+          "cap": 0.25,
+          "delay": 2,
+          "upfront": 0.2,
+          "bounty": 0.2
+        }
+      },
+      "collateral": {
+        "simulation_coefficient": 0.18146075911084228,
+        "simulation_coefficient_9dp": "0.181460759",
+        "simulation_fil_per_fil": 5.510833333333333,
+        "registry_bps": 1800,
+        "registry_coefficient": 0.18,
+        "registry_fil_per_fil": 5.555555555555555,
+        "rounding": "Conservative reduction to 1800 bps. The market uses the full coefficient, operator cash flows use the registry."
+      },
+      "registry": {
+        "payout_per_collateral_bps": 1800,
+        "match_bps": 5000,
+        "stream_cap_bps": 2500,
+        "upfront_bps": 2000,
+        "delay_quarters": 2,
+        "bounty_bps": 2000,
+        "opening_burn": "100000000000000000000",
+        "opening_step_bps": 12500,
+        "opening_half_life": 86400,
+        "idle_quarters": 2,
+        "challenger_bond_min": "500000000000000000000",
+        "challenger_bond_bps": 500
+      },
+      "operator": {
+        "apr": [
+          0.055,
+          0.1,
+          0.2
+        ],
+        "quarterly_discount": "APR / 4",
+        "price_micro_usd": [
+          441021,
+          220510,
+          88204
+        ],
+        "pool_fil": 88039,
+        "principal_fil": 60000,
+        "settled_usd": 8000,
+        "opening_floor_fil": 100,
+        "drop_after_upfront": 0.5,
+        "exclusions": [
+          "opening burn",
+          "gas",
+          "tax",
+          "backer compensation"
+        ]
+      },
+      "pilot": {
+        "design": "illustrative power calculation",
+        "illustrative_trials": 60,
+        "illustrative_true_rate": 0.25,
+        "candidate_lower_bound": 0.15,
+        "illustrative_wrongful_upper_limit": 0.01,
+        "interval": "two-sided 95% Clopper-Pearson",
+        "primary_endpoint": "upheld before release and within 30 simulated mainnet days",
+        "assignment": "Cryptographic hash commitment seals the blind allocation before events and reveals seed, labels and exclusions after decisions lock.",
+        "abstain": "0% live allocation if either active or escrow evidence is inconclusive, harm exceeds its predeclared limit, decisions are late or economics fail.",
+        "live_allocation_pct": 0
+      }
+    },
+    "promotion_trace": {
+      "scope": "Synthetic eligible settlements repeated in four periods. Only the first selection is executed.",
+      "vaults_in_column_order": [
+        10000,
+        10001,
+        10002,
+        10003
+      ],
+      "settlements_usd_per_period": [
+        [
+          3000,
+          5000
+        ],
+        [
+          4000,
+          3950
+        ],
+        [
+          2900,
+          5000
+        ],
+        [
+          4000,
+          3900
+        ]
+      ],
+      "eligible_volume_micro_usd": [
+        8000000000,
+        7950000000,
+        7900000000,
+        7900000000
+      ],
+      "price_micro_usd": 441021,
+      "principal_each_fil": 60000,
+      "periods": [
+        {
+          "period": 1,
+          "capacity_fil": "88039.012553025241879337",
+          "grants_fil": [
+            "9069.862886347815636897",
+            "9013.176243308141789166",
+            "8956.489600268467941435",
+            "8956.489600268467941435"
+          ],
+          "normalized_shares_wad": [
+            "103020951999945532",
+            "102377071049945872",
+            "101733190099946213",
+            "101733190099946213"
+          ]
+        },
+        {
+          "period": 2,
+          "capacity_fil": "88039.012553056045055210",
+          "grants_fil": [
+            "9069.862886347815636897",
+            "9013.176243308141789166",
+            "8956.489600268467941435",
+            "8956.489600268467941435"
+          ],
+          "normalized_shares_wad": [
+            "103020951999909487",
+            "102377071049910053",
+            "101733190099910618",
+            "101733190099910618"
+          ]
+        },
+        {
+          "period": 3,
+          "capacity_fil": "88039.012553086848231006",
+          "grants_fil": [
+            "9069.862886347815636897",
+            "9013.176243308141789166",
+            "8956.489600268467941435",
+            "8956.489600268467941435"
+          ],
+          "normalized_shares_wad": [
+            "103020951999873442",
+            "102377071049874233",
+            "101733190099875024",
+            "101733190099875024"
+          ]
+        },
+        {
+          "period": 4,
+          "capacity_fil": "88039.012553117651406800",
+          "grants_fil": [
+            "9069.862886347815636897",
+            "9013.176243308141789166",
+            "8956.489600268467941435",
+            "8956.489600268467941435"
+          ],
+          "normalized_shares_wad": [
+            "103020951999837397",
+            "102377071049838413",
+            "101733190099839429",
+            "101733190099839429"
+          ]
+        }
+      ],
+      "rule": "Largest four-period minimum share first, then lowest vault ID. At most three seats and half the pool.",
+      "order": [
+        {
+          "vault": 10000,
+          "theta_wad": "103020951999837397"
+        },
+        {
+          "vault": 10001,
+          "theta_wad": "102377071049838413"
+        },
+        {
+          "vault": 10002,
+          "theta_wad": "101733190099839429"
+        }
+      ],
+      "first_registration": {
+        "vault": 10000,
+        "id": 101,
+        "request_epoch": 8097085,
+        "effective_epoch": 8117245,
+        "record": {
+          "v_start": 676959625592406,
+          "slope": 9793834371,
+          "t_start": 8117245,
+          "floor": 676959625592406,
+          "cap": 5151047599991869
+        },
+        "first_gross_accrual_attofil": "13211418780716741"
+      }
+    },
+    "room": [
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "1",
+        "w2_end": "9.999981",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "2",
+        "w2_end": "10.0",
+        "residual_mean": "2.49316",
+        "mean": "2.49316",
+        "low": "0.0",
+        "high": "4.986329"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "3",
+        "w2_end": "15.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "4",
+        "w2_end": "20.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "5",
+        "w2_end": "25.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "6",
+        "w2_end": "30.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "7",
+        "w2_end": "35.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "8",
+        "w2_end": "40.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "9",
+        "w2_end": "45.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "10",
+        "w2_end": "50.0",
+        "residual_mean": "0.956284",
+        "mean": "0.956284",
+        "low": "0.0",
+        "high": "5.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "11",
+        "w2_end": "50.0",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "ride",
+        "quarter": "12",
+        "w2_end": "50.0",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "1",
+        "w2_end": "9.999981",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "2",
+        "w2_end": "10.0",
+        "residual_mean": "2.49316",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "3",
+        "w2_end": "15.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "4",
+        "w2_end": "20.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "5",
+        "w2_end": "25.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "6",
+        "w2_end": "30.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "7",
+        "w2_end": "35.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "8",
+        "w2_end": "40.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "9",
+        "w2_end": "45.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "10",
+        "w2_end": "50.0",
+        "residual_mean": "0.956284",
+        "mean": "0.396175",
+        "low": "0.0",
+        "high": "5.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "11",
+        "w2_end": "50.0",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every gate passes",
+        "policy": "reserve",
+        "quarter": "12",
+        "w2_end": "50.0",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "1",
+        "w2_end": "9.999981",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "2",
+        "w2_end": "10.0",
+        "residual_mean": "2.49316",
+        "mean": "2.49316",
+        "low": "0.0",
+        "high": "4.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "3",
+        "w2_end": "15.0",
+        "residual_mean": "3.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "4",
+        "w2_end": "15.0",
+        "residual_mean": "7.49316",
+        "mean": "7.49316",
+        "low": "5.0",
+        "high": "9.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "5",
+        "w2_end": "20.0",
+        "residual_mean": "8.449444",
+        "mean": "8.449444",
+        "low": "5.956273",
+        "high": "10.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "6",
+        "w2_end": "20.0",
+        "residual_mean": "12.49316",
+        "mean": "12.49316",
+        "low": "10.0",
+        "high": "14.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "7",
+        "w2_end": "25.0",
+        "residual_mean": "13.449444",
+        "mean": "13.449444",
+        "low": "10.956273",
+        "high": "15.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "8",
+        "w2_end": "25.0",
+        "residual_mean": "17.49316",
+        "mean": "17.49316",
+        "low": "15.0",
+        "high": "19.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "9",
+        "w2_end": "30.0",
+        "residual_mean": "18.449444",
+        "mean": "18.449444",
+        "low": "15.956273",
+        "high": "20.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "10",
+        "w2_end": "30.0",
+        "residual_mean": "20.0",
+        "mean": "20.0",
+        "low": "20.0",
+        "high": "20.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "11",
+        "w2_end": "35.0",
+        "residual_mean": "15.956284",
+        "mean": "15.956284",
+        "low": "15.0",
+        "high": "20.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "ride",
+        "quarter": "12",
+        "w2_end": "35.0",
+        "residual_mean": "15.0",
+        "mean": "15.0",
+        "low": "15.0",
+        "high": "15.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "1",
+        "w2_end": "9.999981",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "2",
+        "w2_end": "10.0",
+        "residual_mean": "2.49316",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "3",
+        "w2_end": "15.0",
+        "residual_mean": "3.449444",
+        "mean": "0.09014",
+        "low": "0.0",
+        "high": "0.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "4",
+        "w2_end": "15.0",
+        "residual_mean": "7.49316",
+        "mean": "2.49316",
+        "low": "0.0",
+        "high": "4.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "5",
+        "w2_end": "20.0",
+        "residual_mean": "8.449444",
+        "mean": "3.449444",
+        "low": "0.956273",
+        "high": "5.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "6",
+        "w2_end": "20.0",
+        "residual_mean": "12.49316",
+        "mean": "7.49316",
+        "low": "5.0",
+        "high": "9.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "7",
+        "w2_end": "25.0",
+        "residual_mean": "13.449444",
+        "mean": "8.449444",
+        "low": "5.956273",
+        "high": "10.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "8",
+        "w2_end": "25.0",
+        "residual_mean": "17.49316",
+        "mean": "12.49316",
+        "low": "10.0",
+        "high": "14.986329"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "9",
+        "w2_end": "30.0",
+        "residual_mean": "18.449444",
+        "mean": "13.449444",
+        "low": "10.956273",
+        "high": "15.942622"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "10",
+        "w2_end": "30.0",
+        "residual_mean": "20.0",
+        "mean": "15.0",
+        "low": "15.0",
+        "high": "15.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "11",
+        "w2_end": "35.0",
+        "residual_mean": "15.956284",
+        "mean": "10.956284",
+        "low": "10.0",
+        "high": "15.0"
+      },
+      {
+        "gates": "every other gate passes",
+        "policy": "reserve",
+        "quarter": "12",
+        "w2_end": "35.0",
+        "residual_mean": "15.0",
+        "mean": "10.0",
+        "low": "10.0",
+        "high": "10.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "1",
+        "w2_end": "9.999981",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "2",
+        "w2_end": "10.0",
+        "residual_mean": "2.49316",
+        "mean": "2.49316",
+        "low": "0.0",
+        "high": "4.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "3",
+        "w2_end": "10.0",
+        "residual_mean": "7.49316",
+        "mean": "7.49316",
+        "low": "5.0",
+        "high": "9.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "4",
+        "w2_end": "10.0",
+        "residual_mean": "12.49316",
+        "mean": "12.49316",
+        "low": "10.0",
+        "high": "14.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "5",
+        "w2_end": "10.0",
+        "residual_mean": "17.49316",
+        "mean": "17.49316",
+        "low": "15.0",
+        "high": "19.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "6",
+        "w2_end": "10.0",
+        "residual_mean": "22.49316",
+        "mean": "22.49316",
+        "low": "20.0",
+        "high": "24.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "7",
+        "w2_end": "10.0",
+        "residual_mean": "27.49316",
+        "mean": "27.49316",
+        "low": "25.0",
+        "high": "29.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "8",
+        "w2_end": "10.0",
+        "residual_mean": "32.49316",
+        "mean": "32.49316",
+        "low": "30.0",
+        "high": "34.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "9",
+        "w2_end": "10.0",
+        "residual_mean": "37.49316",
+        "mean": "37.49316",
+        "low": "35.0",
+        "high": "39.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "10",
+        "w2_end": "10.0",
+        "residual_mean": "40.0",
+        "mean": "40.0",
+        "low": "40.0",
+        "high": "40.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "11",
+        "w2_end": "10.0",
+        "residual_mean": "40.0",
+        "mean": "40.0",
+        "low": "40.0",
+        "high": "40.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "ride",
+        "quarter": "12",
+        "w2_end": "10.0",
+        "residual_mean": "40.0",
+        "mean": "40.0",
+        "low": "40.0",
+        "high": "40.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "1",
+        "w2_end": "9.999981",
+        "residual_mean": "0.0",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "2",
+        "w2_end": "10.0",
+        "residual_mean": "2.49316",
+        "mean": "0.0",
+        "low": "0.0",
+        "high": "0.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "3",
+        "w2_end": "10.0",
+        "residual_mean": "7.49316",
+        "mean": "2.49316",
+        "low": "0.0",
+        "high": "4.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "4",
+        "w2_end": "10.0",
+        "residual_mean": "12.49316",
+        "mean": "7.49316",
+        "low": "5.0",
+        "high": "9.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "5",
+        "w2_end": "10.0",
+        "residual_mean": "17.49316",
+        "mean": "12.49316",
+        "low": "10.0",
+        "high": "14.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "6",
+        "w2_end": "10.0",
+        "residual_mean": "22.49316",
+        "mean": "17.49316",
+        "low": "15.0",
+        "high": "19.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "7",
+        "w2_end": "10.0",
+        "residual_mean": "27.49316",
+        "mean": "22.49316",
+        "low": "20.0",
+        "high": "24.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "8",
+        "w2_end": "10.0",
+        "residual_mean": "32.49316",
+        "mean": "27.49316",
+        "low": "25.0",
+        "high": "29.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "9",
+        "w2_end": "10.0",
+        "residual_mean": "37.49316",
+        "mean": "32.49316",
+        "low": "30.0",
+        "high": "34.986329"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "10",
+        "w2_end": "10.0",
+        "residual_mean": "40.0",
+        "mean": "35.0",
+        "low": "35.0",
+        "high": "35.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "11",
+        "w2_end": "10.0",
+        "residual_mean": "40.0",
+        "mean": "35.0",
+        "low": "35.0",
+        "high": "35.0"
+      },
+      {
+        "gates": "no gate passes",
+        "policy": "reserve",
+        "quarter": "12",
+        "w2_end": "10.0",
+        "residual_mean": "40.0",
+        "mean": "35.0",
+        "low": "35.0",
+        "high": "35.0"
+      }
+    ],
+    "stopping": [
+      {
+        "weight_points": "0.5",
+        "by_swa_write_fil": "1967.194147",
+        "by_swa_write_usd": "867.57393",
+        "by_share_map_fil": "0.0"
+      },
+      {
+        "weight_points": "1.0",
+        "by_swa_write_fil": "3934.388294",
+        "by_swa_write_usd": "1735.14786",
+        "by_share_map_fil": "0.0"
+      },
+      {
+        "weight_points": "2.5",
+        "by_swa_write_fil": "9835.970734",
+        "by_swa_write_usd": "4337.869649",
+        "by_share_map_fil": "0.0"
+      },
+      {
+        "weight_points": "5.0",
+        "by_swa_write_fil": "19671.941468",
+        "by_swa_write_usd": "8675.739298",
+        "by_share_map_fil": "0.0"
+      }
+    ],
+    "wind_down": [
+      {
+        "stage": "last_grant",
+        "epoch": "8623033",
+        "utc": "2028-11-05T00:36:30Z",
+        "service_weight": "450000000000000000",
+        "open_weight": "4189092838119466",
+        "own_weight": "465454759791051",
+        "own_slot_live": "1",
+        "hosted_rows": "1",
+        "new_grants_fil": "9069.862886347815636897",
+        "escrow_fil": "0.000000000000000000",
+        "released_fil": "0.000000000000000000",
+        "slot_claim_fil": "0.000000000000000000",
+        "principal_refund_fil": "0.000000000000000000"
+      },
+      {
+        "stage": "zero_capacity",
+        "epoch": "8886006",
+        "utc": "2029-02-04T08:03:00Z",
+        "service_weight": "500000000000000000",
+        "open_weight": "0",
+        "own_weight": "0",
+        "own_slot_live": "1",
+        "hosted_rows": "1",
+        "new_grants_fil": "0.000000000000000000",
+        "escrow_fil": "2908.044618797974217388",
+        "released_fil": "727.011154699493554346",
+        "slot_claim_fil": "0.000000000000000000",
+        "principal_refund_fil": "0.000000000000000000"
+      },
+      {
+        "stage": "slot_closed",
+        "epoch": "8906166",
+        "utc": "2029-02-11T08:03:00Z",
+        "service_weight": "500000000000000000",
+        "open_weight": "0",
+        "own_weight": "0",
+        "own_slot_live": "0",
+        "hosted_rows": "1",
+        "new_grants_fil": "0.000000000000000000",
+        "escrow_fil": "2908.044618797974217388",
+        "released_fil": "727.011154699493554346",
+        "slot_claim_fil": "8581.531570267375644277",
+        "principal_refund_fil": "0.000000000000000000"
+      },
+      {
+        "stage": "escrow_wait",
+        "epoch": "9148980",
+        "utc": "2029-05-06T15:30:00Z",
+        "service_weight": "500000000000000000",
+        "open_weight": "0",
+        "own_weight": "0",
+        "own_slot_live": "0",
+        "hosted_rows": "1",
+        "new_grants_fil": "0.000000000000000000",
+        "escrow_fil": "2908.044618797974217388",
+        "released_fil": "727.011154699493554346",
+        "slot_claim_fil": "0.000000000000000000",
+        "principal_refund_fil": "0.000000000000000000"
+      },
+      {
+        "stage": "escrow_released",
+        "epoch": "9411954",
+        "utc": "2029-08-05T22:57:00Z",
+        "service_weight": "500000000000000000",
+        "open_weight": "0",
+        "own_weight": "0",
+        "own_slot_live": "0",
+        "hosted_rows": "1",
+        "new_grants_fil": "0.000000000000000000",
+        "escrow_fil": "0.000000000000000000",
+        "released_fil": "3635.055773497467771734",
+        "slot_claim_fil": "0.000000000000000000",
+        "principal_refund_fil": "0.000000000000000000"
+      },
+      {
+        "stage": "exit_complete",
+        "epoch": "9674928",
+        "utc": "2029-11-05T06:24:00Z",
+        "service_weight": "500000000000000000",
+        "open_weight": "0",
+        "own_weight": "0",
+        "own_slot_live": "0",
+        "hosted_rows": "0",
+        "new_grants_fil": "0.000000000000000000",
+        "escrow_fil": "0.000000000000000000",
+        "released_fil": "3635.055773497467771734",
+        "slot_claim_fil": "0.000000000000000000",
+        "principal_refund_fil": "60000.000000000000000000"
+      }
+    ],
+    "wire_conformance": {
+      "solstice_revision": "7fb7b4eda6d0718dcad70f0603af5484d144a966",
+      "solidity_encoder": "src/lib/FVMRewards.sol::_writeRecord",
+      "rust_repo": "filecoin-project/builtin-actors",
+      "rust_revision_git_blobs": {
+        "actors/reward/src/state.rs": "e436ce824c8773e042d8e9b80ef7d2d39cca30ce",
+        "actors/reward/src/streams/weights.rs": "2d098469a37534f31c15f3d47a010b0bb67abf3d",
+        "actors/reward/tests/types_test.rs": "cef00d669e5f8da65515f03cc8c9cd7868760ab6"
+      },
+      "rust_commit": null,
+      "network_bundle": null,
+      "source_note": "Local source blobs pin the Rust revision by file. No commit or bundle manifest supplied.",
+      "mainnet_f02_code_cid": "bafk2bzacea5ga7xnnqnr6e4nqjgtijd3ifkglxd3scclhvuzawlymjzda4sgu",
+      "code_observed_epoch": 6669796,
+      "streams_root": "bafy2bzaced7dnjx3w4wwd7umkctny2wumw2unorubrscwweusudvuho4emyfu",
+      "observed_height": 6669823,
+      "note": "Observed records are already integers. Null indicates a modeled record without an actor receipt.",
+      "q2": {
+        "measured_start": 6733254,
+        "reporting_anchor": 6996228,
+        "gate_check": 7025028,
+        "hold_expires": 7045188,
+        "first_effective_epoch": 7045188,
+        "example_rho_bps": 3333,
+        "step_params_cbor_hex": "81828202851b0214e8348c4f0000001a006ac1041b0214e8348c4f00001b0214e8348c4f0000821864851b000b05d9df5fd65d1b0000000ec1390d8d1a006b80441b000b05d9df5fd65d1b00b1a2bc2ec50000"
+      },
+      "rust_step_boundary_cbor_hex": "8181821b0000000100000000851b00000001000000003b00000001000000001a000100001901001b0de0b6b3a7640000",
+      "records": [
+        {
+          "case": "consensus_at_activation",
+          "stream_id": 1,
+          "record_cbor_hex": "851b0d2f13f7789f00003b0000002c44cd474d1a0062ba881b06f05b59d3b200001b0d2f13f7789f0000",
+          "fields": [
+            {
+              "python": "v_start",
+              "solidity": "vStart",
+              "solidity_type": "int256",
+              "rust": "v_start",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "950000000000000000",
+              "encoded": "950000000000000000",
+              "observed_actor_value": "950000000000000000"
+            },
+            {
+              "python": "slope",
+              "solidity": "slope",
+              "solidity_type": "int256",
+              "rust": "slope",
+              "rust_type": "i64",
+              "wire": "int64",
+              "unit": "weight/epoch",
+              "scale": "1000000000000000000",
+              "pre_floor": "-190132864846",
+              "encoded": -190132864846,
+              "observed_actor_value": -190132864846
+            },
+            {
+              "python": "t_start",
+              "solidity": "tStart",
+              "solidity_type": "Epoch (uint64)",
+              "rust": "t_start",
+              "rust_type": "ChainEpoch (i64)",
+              "wire": "int64",
+              "unit": "epoch",
+              "scale": 1,
+              "pre_floor": "6470280",
+              "encoded": 6470280,
+              "observed_actor_value": 6470280
+            },
+            {
+              "python": "floor",
+              "solidity": "floor",
+              "solidity_type": "int256",
+              "rust": "floor",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "500000000000000000",
+              "encoded": "500000000000000000",
+              "observed_actor_value": "500000000000000000"
+            },
+            {
+              "python": "cap",
+              "solidity": "cap",
+              "solidity_type": "int256",
+              "rust": "cap",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "950000000000000000",
+              "encoded": "950000000000000000",
+              "observed_actor_value": "950000000000000000"
+            }
+          ]
+        },
+        {
+          "case": "service_at_activation",
+          "stream_id": 2,
+          "record_cbor_hex": "851b00b1a2bc2ec500001b0000002c44cd474e1a0062ba881b00b1a2bc2ec500001b016345785d8a0000",
+          "fields": [
+            {
+              "python": "v_start",
+              "solidity": "vStart",
+              "solidity_type": "int256",
+              "rust": "v_start",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "50000000000000000",
+              "encoded": "50000000000000000",
+              "observed_actor_value": "50000000000000000"
+            },
+            {
+              "python": "slope",
+              "solidity": "slope",
+              "solidity_type": "int256",
+              "rust": "slope",
+              "rust_type": "i64",
+              "wire": "int64",
+              "unit": "weight/epoch",
+              "scale": "1000000000000000000",
+              "pre_floor": "190132864846",
+              "encoded": 190132864846,
+              "observed_actor_value": 190132864846
+            },
+            {
+              "python": "t_start",
+              "solidity": "tStart",
+              "solidity_type": "Epoch (uint64)",
+              "rust": "t_start",
+              "rust_type": "ChainEpoch (i64)",
+              "wire": "int64",
+              "unit": "epoch",
+              "scale": 1,
+              "pre_floor": "6470280",
+              "encoded": 6470280,
+              "observed_actor_value": 6470280
+            },
+            {
+              "python": "floor",
+              "solidity": "floor",
+              "solidity_type": "int256",
+              "rust": "floor",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "50000000000000000",
+              "encoded": "50000000000000000",
+              "observed_actor_value": "50000000000000000"
+            },
+            {
+              "python": "cap",
+              "solidity": "cap",
+              "solidity_type": "int256",
+              "rust": "cap",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "100000000000000000",
+              "encoded": "100000000000000000",
+              "observed_actor_value": "100000000000000000"
+            }
+          ]
+        },
+        {
+          "case": "q2_service_step",
+          "stream_id": 2,
+          "record_cbor_hex": "851b0214e8348c4f0000001a006ac1041b0214e8348c4f00001b0214e8348c4f0000",
+          "fields": [
+            {
+              "python": "v_start",
+              "solidity": "vStart",
+              "solidity_type": "int256",
+              "rust": "v_start",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "150000000000000000",
+              "encoded": "150000000000000000",
+              "observed_actor_value": null
+            },
+            {
+              "python": "slope",
+              "solidity": "slope",
+              "solidity_type": "int256",
+              "rust": "slope",
+              "rust_type": "i64",
+              "wire": "int64",
+              "unit": "weight/epoch",
+              "scale": "1000000000000000000",
+              "pre_floor": "0",
+              "encoded": 0,
+              "observed_actor_value": null
+            },
+            {
+              "python": "t_start",
+              "solidity": "tStart",
+              "solidity_type": "Epoch (uint64)",
+              "rust": "t_start",
+              "rust_type": "ChainEpoch (i64)",
+              "wire": "int64",
+              "unit": "epoch",
+              "scale": 1,
+              "pre_floor": "6996228",
+              "encoded": 6996228,
+              "observed_actor_value": null
+            },
+            {
+              "python": "floor",
+              "solidity": "floor",
+              "solidity_type": "int256",
+              "rust": "floor",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "150000000000000000",
+              "encoded": "150000000000000000",
+              "observed_actor_value": null
+            },
+            {
+              "python": "cap",
+              "solidity": "cap",
+              "solidity_type": "int256",
+              "rust": "cap",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "150000000000000000",
+              "encoded": "150000000000000000",
+              "observed_actor_value": null
+            }
+          ]
+        },
+        {
+          "case": "q2_open_example",
+          "stream_id": 100,
+          "record_cbor_hex": "851b000b05d9df5fd65d1b0000000ec1390d8d1a006b80441b000b05d9df5fd65d1b00b1a2bc2ec50000",
+          "fields": [
+            {
+              "python": "v_start",
+              "solidity": "vStart",
+              "solidity_type": "int256",
+              "rust": "v_start",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "3878322571824116493/1250",
+              "encoded": 3102658057459293,
+              "observed_actor_value": null
+            },
+            {
+              "python": "slope",
+              "solidity": "slope",
+              "solidity_type": "int256",
+              "rust": "slope",
+              "rust_type": "i64",
+              "wire": "int64",
+              "unit": "weight/epoch",
+              "scale": "1000000000000000000",
+              "pre_floor": "316856419265859/5000",
+              "encoded": 63371283853,
+              "observed_actor_value": null
+            },
+            {
+              "python": "t_start",
+              "solidity": "tStart",
+              "solidity_type": "Epoch (uint64)",
+              "rust": "t_start",
+              "rust_type": "ChainEpoch (i64)",
+              "wire": "int64",
+              "unit": "epoch",
+              "scale": 1,
+              "pre_floor": "7045188",
+              "encoded": 7045188,
+              "observed_actor_value": null
+            },
+            {
+              "python": "floor",
+              "solidity": "floor",
+              "solidity_type": "int256",
+              "rust": "floor",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "3878322571824116493/1250",
+              "encoded": 3102658057459293,
+              "observed_actor_value": null
+            },
+            {
+              "python": "cap",
+              "solidity": "cap",
+              "solidity_type": "int256",
+              "rust": "cap",
+              "rust_type": "u64",
+              "wire": "uint64",
+              "unit": "weight",
+              "scale": "1000000000000000000",
+              "pre_floor": "50000000000000000",
+              "encoded": "50000000000000000",
+              "observed_actor_value": null
+            }
+          ]
+        }
+      ]
+    },
+    "wrong_guess": [
+      {
+        "assumed": "0.15",
+        "true": "0.0",
+        "leaked_p10": "0.289437",
+        "leaked_median": "0.620543",
+        "leaked_p90": "0.831461",
+        "honest_median": "0.138305"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.01",
+        "leaked_p10": "0.275999",
+        "leaked_median": "0.601729",
+        "leaked_p90": "0.803187",
+        "honest_median": "0.13935"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.02",
+        "leaked_p10": "0.265929",
+        "leaked_median": "0.568791",
+        "leaked_p90": "0.785262",
+        "honest_median": "0.140488"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.03",
+        "leaked_p10": "0.249667",
+        "leaked_median": "0.55132",
+        "leaked_p90": "0.756009",
+        "honest_median": "0.14248"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.04",
+        "leaked_p10": "0.244967",
+        "leaked_median": "0.523096",
+        "leaked_p90": "0.743711",
+        "honest_median": "0.143688"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.05",
+        "leaked_p10": "0.216135",
+        "leaked_median": "0.495172",
+        "leaked_p90": "0.709813",
+        "honest_median": "0.145438"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.06",
+        "leaked_p10": "0.203257",
+        "leaked_median": "0.470866",
+        "leaked_p90": "0.701502",
+        "honest_median": "0.145679"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.07",
+        "leaked_p10": "0.198165",
+        "leaked_median": "0.451391",
+        "leaked_p90": "0.670614",
+        "honest_median": "0.147394"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.08",
+        "leaked_p10": "0.179622",
+        "leaked_median": "0.440185",
+        "leaked_p90": "0.648877",
+        "honest_median": "0.147732"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.09",
+        "leaked_p10": "0.142716",
+        "leaked_median": "0.421154",
+        "leaked_p90": "0.642538",
+        "honest_median": "0.148832"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.1",
+        "leaked_p10": "0.136676",
+        "leaked_median": "0.401531",
+        "leaked_p90": "0.626681",
+        "honest_median": "0.148832"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.11",
+        "leaked_p10": "0.128786",
+        "leaked_median": "0.387923",
+        "leaked_p90": "0.60692",
+        "honest_median": "0.149867"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.12",
+        "leaked_p10": "0.124302",
+        "leaked_median": "0.368456",
+        "leaked_p90": "0.598094",
+        "honest_median": "0.152973"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.13",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.14",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.15",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.16",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.17",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.18",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.19",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.2",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.184868"
+      },
+      {
+        "assumed": "0.15",
+        "true": "0.075",
+        "leaked_p10": "0.189683",
+        "leaked_median": "0.440728",
+        "leaked_p90": "0.659969",
+        "honest_median": "0.147394"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.0",
+        "leaked_p10": "0.293203",
+        "leaked_median": "0.648587",
+        "leaked_p90": "0.865718",
+        "honest_median": "0.071967"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.01",
+        "leaked_p10": "0.289569",
+        "leaked_median": "0.627266",
+        "leaked_p90": "0.830763",
+        "honest_median": "0.073738"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.02",
+        "leaked_p10": "0.280921",
+        "leaked_median": "0.59715",
+        "leaked_p90": "0.815762",
+        "honest_median": "0.074476"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.03",
+        "leaked_p10": "0.249667",
+        "leaked_median": "0.586898",
+        "leaked_p90": "0.7855",
+        "honest_median": "0.075516"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.04",
+        "leaked_p10": "0.245706",
+        "leaked_median": "0.554049",
+        "leaked_p90": "0.771845",
+        "honest_median": "0.07572"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.05",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.06",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.07",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.08",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.09",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.1",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.11",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.12",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.13",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.14",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.15",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.16",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.17",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.18",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.19",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.2",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      },
+      {
+        "assumed": "0.075",
+        "true": "0.075",
+        "leaked_p10": "0.0",
+        "leaked_median": "0.0",
+        "leaked_p90": "0.0",
+        "honest_median": "0.095452"
+      }
+    ]
+  },
+  "study": {
+    "request": 5,
+    "room_window": {
+      "samples": 366,
+      "start": 4,
+      "end": 9
+    },
+    "confidence_pct": 95,
+    "quarters_per_year": 4
+  },
+  "verification": {
+    "python": 124,
+    "outputs": 16,
+    "foundry": 467,
+    "foundry_calls": 128000,
+    "foundry_bytes": 22695,
+    "solc_warnings": 0,
+    "halmos": 10,
+    "registry": 37,
+    "registry_calls": 32768,
+    "registry_properties": 10,
+    "registry_bytes": 20617,
+    "registry_reverts": 0,
+    "theorems": 16,
+    "obligations": 14446,
+    "paths": 4025,
+    "mutants": 34,
+    "closed_findings": 4,
+    "open_findings": 0,
+    "vectors": 64,
+    "layout_revision": "7fb7b4eda6d0718dcad70f0603af5484d144a966"
+  }
+}

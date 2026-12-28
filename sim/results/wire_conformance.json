@@ -1,0 +1,318 @@
+{
+  "solstice_revision": "7fb7b4eda6d0718dcad70f0603af5484d144a966",
+  "solidity_encoder": "src/lib/FVMRewards.sol::_writeRecord",
+  "rust_repo": "filecoin-project/builtin-actors",
+  "rust_revision_git_blobs": {
+    "actors/reward/src/state.rs": "e436ce824c8773e042d8e9b80ef7d2d39cca30ce",
+    "actors/reward/src/streams/weights.rs": "2d098469a37534f31c15f3d47a010b0bb67abf3d",
+    "actors/reward/tests/types_test.rs": "cef00d669e5f8da65515f03cc8c9cd7868760ab6"
+  },
+  "rust_commit": null,
+  "network_bundle": null,
+  "source_note": "Local source blobs pin the Rust revision by file. No commit or bundle manifest supplied.",
+  "mainnet_f02_code_cid": "bafk2bzacea5ga7xnnqnr6e4nqjgtijd3ifkglxd3scclhvuzawlymjzda4sgu",
+  "code_observed_epoch": 6669796,
+  "streams_root": "bafy2bzaced7dnjx3w4wwd7umkctny2wumw2unorubrscwweusudvuho4emyfu",
+  "observed_height": 6669823,
+  "note": "Observed records are already integers. Null indicates a modeled record without an actor receipt.",
+  "q2": {
+    "measured_start": 6733254,
+    "reporting_anchor": 6996228,
+    "gate_check": 7025028,
+    "hold_expires": 7045188,
+    "first_effective_epoch": 7045188,
+    "example_rho_bps": 3333,
+    "step_params_cbor_hex": "81828202851b0214e8348c4f0000001a006ac1041b0214e8348c4f00001b0214e8348c4f0000821864851b000b05d9df5fd65d1b0000000ec1390d8d1a006b80441b000b05d9df5fd65d1b00b1a2bc2ec50000"
+  },
+  "rust_step_boundary_cbor_hex": "8181821b0000000100000000851b00000001000000003b00000001000000001a000100001901001b0de0b6b3a7640000",
+  "records": [
+    {
+      "case": "consensus_at_activation",
+      "stream_id": 1,
+      "record_cbor_hex": "851b0d2f13f7789f00003b0000002c44cd474d1a0062ba881b06f05b59d3b200001b0d2f13f7789f0000",
+      "fields": [
+        {
+          "python": "v_start",
+          "solidity": "vStart",
+          "solidity_type": "int256",
+          "rust": "v_start",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "950000000000000000",
+          "encoded": 950000000000000000,
+          "observed_actor_value": 950000000000000000
+        },
+        {
+          "python": "slope",
+          "solidity": "slope",
+          "solidity_type": "int256",
+          "rust": "slope",
+          "rust_type": "i64",
+          "wire": "int64",
+          "unit": "weight/epoch",
+          "scale": 1000000000000000000,
+          "pre_floor": "-190132864846",
+          "encoded": -190132864846,
+          "observed_actor_value": -190132864846
+        },
+        {
+          "python": "t_start",
+          "solidity": "tStart",
+          "solidity_type": "Epoch (uint64)",
+          "rust": "t_start",
+          "rust_type": "ChainEpoch (i64)",
+          "wire": "int64",
+          "unit": "epoch",
+          "scale": 1,
+          "pre_floor": "6470280",
+          "encoded": 6470280,
+          "observed_actor_value": 6470280
+        },
+        {
+          "python": "floor",
+          "solidity": "floor",
+          "solidity_type": "int256",
+          "rust": "floor",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "500000000000000000",
+          "encoded": 500000000000000000,
+          "observed_actor_value": 500000000000000000
+        },
+        {
+          "python": "cap",
+          "solidity": "cap",
+          "solidity_type": "int256",
+          "rust": "cap",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "950000000000000000",
+          "encoded": 950000000000000000,
+          "observed_actor_value": 950000000000000000
+        }
+      ]
+    },
+    {
+      "case": "service_at_activation",
+      "stream_id": 2,
+      "record_cbor_hex": "851b00b1a2bc2ec500001b0000002c44cd474e1a0062ba881b00b1a2bc2ec500001b016345785d8a0000",
+      "fields": [
+        {
+          "python": "v_start",
+          "solidity": "vStart",
+          "solidity_type": "int256",
+          "rust": "v_start",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "50000000000000000",
+          "encoded": 50000000000000000,
+          "observed_actor_value": 50000000000000000
+        },
+        {
+          "python": "slope",
+          "solidity": "slope",
+          "solidity_type": "int256",
+          "rust": "slope",
+          "rust_type": "i64",
+          "wire": "int64",
+          "unit": "weight/epoch",
+          "scale": 1000000000000000000,
+          "pre_floor": "190132864846",
+          "encoded": 190132864846,
+          "observed_actor_value": 190132864846
+        },
+        {
+          "python": "t_start",
+          "solidity": "tStart",
+          "solidity_type": "Epoch (uint64)",
+          "rust": "t_start",
+          "rust_type": "ChainEpoch (i64)",
+          "wire": "int64",
+          "unit": "epoch",
+          "scale": 1,
+          "pre_floor": "6470280",
+          "encoded": 6470280,
+          "observed_actor_value": 6470280
+        },
+        {
+          "python": "floor",
+          "solidity": "floor",
+          "solidity_type": "int256",
+          "rust": "floor",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "50000000000000000",
+          "encoded": 50000000000000000,
+          "observed_actor_value": 50000000000000000
+        },
+        {
+          "python": "cap",
+          "solidity": "cap",
+          "solidity_type": "int256",
+          "rust": "cap",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "100000000000000000",
+          "encoded": 100000000000000000,
+          "observed_actor_value": 100000000000000000
+        }
+      ]
+    },
+    {
+      "case": "q2_service_step",
+      "stream_id": 2,
+      "record_cbor_hex": "851b0214e8348c4f0000001a006ac1041b0214e8348c4f00001b0214e8348c4f0000",
+      "fields": [
+        {
+          "python": "v_start",
+          "solidity": "vStart",
+          "solidity_type": "int256",
+          "rust": "v_start",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "150000000000000000",
+          "encoded": 150000000000000000,
+          "observed_actor_value": null
+        },
+        {
+          "python": "slope",
+          "solidity": "slope",
+          "solidity_type": "int256",
+          "rust": "slope",
+          "rust_type": "i64",
+          "wire": "int64",
+          "unit": "weight/epoch",
+          "scale": 1000000000000000000,
+          "pre_floor": "0",
+          "encoded": 0,
+          "observed_actor_value": null
+        },
+        {
+          "python": "t_start",
+          "solidity": "tStart",
+          "solidity_type": "Epoch (uint64)",
+          "rust": "t_start",
+          "rust_type": "ChainEpoch (i64)",
+          "wire": "int64",
+          "unit": "epoch",
+          "scale": 1,
+          "pre_floor": "6996228",
+          "encoded": 6996228,
+          "observed_actor_value": null
+        },
+        {
+          "python": "floor",
+          "solidity": "floor",
+          "solidity_type": "int256",
+          "rust": "floor",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "150000000000000000",
+          "encoded": 150000000000000000,
+          "observed_actor_value": null
+        },
+        {
+          "python": "cap",
+          "solidity": "cap",
+          "solidity_type": "int256",
+          "rust": "cap",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "150000000000000000",
+          "encoded": 150000000000000000,
+          "observed_actor_value": null
+        }
+      ]
+    },
+    {
+      "case": "q2_open_example",
+      "stream_id": 100,
+      "record_cbor_hex": "851b000b05d9df5fd65d1b0000000ec1390d8d1a006b80441b000b05d9df5fd65d1b00b1a2bc2ec50000",
+      "fields": [
+        {
+          "python": "v_start",
+          "solidity": "vStart",
+          "solidity_type": "int256",
+          "rust": "v_start",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "3878322571824116493/1250",
+          "encoded": 3102658057459293,
+          "observed_actor_value": null
+        },
+        {
+          "python": "slope",
+          "solidity": "slope",
+          "solidity_type": "int256",
+          "rust": "slope",
+          "rust_type": "i64",
+          "wire": "int64",
+          "unit": "weight/epoch",
+          "scale": 1000000000000000000,
+          "pre_floor": "316856419265859/5000",
+          "encoded": 63371283853,
+          "observed_actor_value": null
+        },
+        {
+          "python": "t_start",
+          "solidity": "tStart",
+          "solidity_type": "Epoch (uint64)",
+          "rust": "t_start",
+          "rust_type": "ChainEpoch (i64)",
+          "wire": "int64",
+          "unit": "epoch",
+          "scale": 1,
+          "pre_floor": "7045188",
+          "encoded": 7045188,
+          "observed_actor_value": null
+        },
+        {
+          "python": "floor",
+          "solidity": "floor",
+          "solidity_type": "int256",
+          "rust": "floor",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "3878322571824116493/1250",
+          "encoded": 3102658057459293,
+          "observed_actor_value": null
+        },
+        {
+          "python": "cap",
+          "solidity": "cap",
+          "solidity_type": "int256",
+          "rust": "cap",
+          "rust_type": "u64",
+          "wire": "uint64",
+          "unit": "weight",
+          "scale": 1000000000000000000,
+          "pre_floor": "50000000000000000",
+          "encoded": 50000000000000000,
+          "observed_actor_value": null
+        }
+      ]
+    }
+  ]
+}

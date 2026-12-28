@@ -1,0 +1,73 @@
+gates,policy,quarter,w2_end,residual_mean,mean,low,high
+every gate passes,ride,1,9.999981,0.0,0.0,0.0,0.0
+every gate passes,ride,2,10.0,2.49316,2.49316,0.0,4.986329
+every gate passes,ride,3,15.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,4,20.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,5,25.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,6,30.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,7,35.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,8,40.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,9,45.0,3.449444,3.449444,0.956273,5.942622
+every gate passes,ride,10,50.0,0.956284,0.956284,0.0,5.0
+every gate passes,ride,11,50.0,0.0,0.0,0.0,0.0
+every gate passes,ride,12,50.0,0.0,0.0,0.0,0.0
+every gate passes,reserve,1,9.999981,0.0,0.0,0.0,0.0
+every gate passes,reserve,2,10.0,2.49316,0.0,0.0,0.0
+every gate passes,reserve,3,15.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,4,20.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,5,25.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,6,30.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,7,35.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,8,40.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,9,45.0,3.449444,0.09014,0.0,0.942622
+every gate passes,reserve,10,50.0,0.956284,0.396175,0.0,5.0
+every gate passes,reserve,11,50.0,0.0,0.0,0.0,0.0
+every gate passes,reserve,12,50.0,0.0,0.0,0.0,0.0
+every other gate passes,ride,1,9.999981,0.0,0.0,0.0,0.0
+every other gate passes,ride,2,10.0,2.49316,2.49316,0.0,4.986329
+every other gate passes,ride,3,15.0,3.449444,3.449444,0.956273,5.942622
+every other gate passes,ride,4,15.0,7.49316,7.49316,5.0,9.986329
+every other gate passes,ride,5,20.0,8.449444,8.449444,5.956273,10.942622
+every other gate passes,ride,6,20.0,12.49316,12.49316,10.0,14.986329
+every other gate passes,ride,7,25.0,13.449444,13.449444,10.956273,15.942622
+every other gate passes,ride,8,25.0,17.49316,17.49316,15.0,19.986329
+every other gate passes,ride,9,30.0,18.449444,18.449444,15.956273,20.942622
+every other gate passes,ride,10,30.0,20.0,20.0,20.0,20.0
+every other gate passes,ride,11,35.0,15.956284,15.956284,15.0,20.0
+every other gate passes,ride,12,35.0,15.0,15.0,15.0,15.0
+every other gate passes,reserve,1,9.999981,0.0,0.0,0.0,0.0
+every other gate passes,reserve,2,10.0,2.49316,0.0,0.0,0.0
+every other gate passes,reserve,3,15.0,3.449444,0.09014,0.0,0.942622
+every other gate passes,reserve,4,15.0,7.49316,2.49316,0.0,4.986329
+every other gate passes,reserve,5,20.0,8.449444,3.449444,0.956273,5.942622
+every other gate passes,reserve,6,20.0,12.49316,7.49316,5.0,9.986329
+every other gate passes,reserve,7,25.0,13.449444,8.449444,5.956273,10.942622
+every other gate passes,reserve,8,25.0,17.49316,12.49316,10.0,14.986329
+every other gate passes,reserve,9,30.0,18.449444,13.449444,10.956273,15.942622
+every other gate passes,reserve,10,30.0,20.0,15.0,15.0,15.0
+every other gate passes,reserve,11,35.0,15.956284,10.956284,10.0,15.0
+every other gate passes,reserve,12,35.0,15.0,10.0,10.0,10.0
+no gate passes,ride,1,9.999981,0.0,0.0,0.0,0.0
+no gate passes,ride,2,10.0,2.49316,2.49316,0.0,4.986329
+no gate passes,ride,3,10.0,7.49316,7.49316,5.0,9.986329
+no gate passes,ride,4,10.0,12.49316,12.49316,10.0,14.986329
+no gate passes,ride,5,10.0,17.49316,17.49316,15.0,19.986329
+no gate passes,ride,6,10.0,22.49316,22.49316,20.0,24.986329
+no gate passes,ride,7,10.0,27.49316,27.49316,25.0,29.986329
+no gate passes,ride,8,10.0,32.49316,32.49316,30.0,34.986329
+no gate passes,ride,9,10.0,37.49316,37.49316,35.0,39.986329
+no gate passes,ride,10,10.0,40.0,40.0,40.0,40.0
+no gate passes,ride,11,10.0,40.0,40.0,40.0,40.0
+no gate passes,ride,12,10.0,40.0,40.0,40.0,40.0
+no gate passes,reserve,1,9.999981,0.0,0.0,0.0,0.0
+no gate passes,reserve,2,10.0,2.49316,0.0,0.0,0.0
+no gate passes,reserve,3,10.0,7.49316,2.49316,0.0,4.986329
+no gate passes,reserve,4,10.0,12.49316,7.49316,5.0,9.986329
+no gate passes,reserve,5,10.0,17.49316,12.49316,10.0,14.986329
+no gate passes,reserve,6,10.0,22.49316,17.49316,15.0,19.986329
+no gate passes,reserve,7,10.0,27.49316,22.49316,20.0,24.986329
+no gate passes,reserve,8,10.0,32.49316,27.49316,25.0,29.986329
+no gate passes,reserve,9,10.0,37.49316,32.49316,30.0,34.986329
+no gate passes,reserve,10,10.0,40.0,35.0,35.0,35.0
+no gate passes,reserve,11,10.0,40.0,35.0,35.0,35.0
+no gate passes,reserve,12,10.0,40.0,35.0,35.0,35.0

@@ -1,0 +1,131 @@
+forge Version: 1.11.0-Homebrew
+Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+Build Timestamp: 2026-12-17T14:28:52.000000000Z (1797517732)
+Build Profile: build
+
+No files changed, compilation skipped
+
+╭-----------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract              | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++=========================================================================================================+
+| BackedStreamsRegistry | 20,617           | 22,343            | 3,959              | 26,809              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| MockF02OpenStream     | 4,789            | 4,984             | 19,787             | 44,168              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| MockSraPairRegistry   | 429              | 455               | 24,147             | 48,697              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| MockZeroCustodySWA    | 235              | 392               | 24,341             | 48,760              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| ReentrantAttacker     | 2,059            | 2,245             | 22,517             | 46,907              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| RegistryHandler       | 16,569           | 17,507            | 8,007              | 31,645              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| RevertingReceiver     | 421              | 553               | 24,155             | 48,599              |
+|-----------------------+------------------+-------------------+--------------------+---------------------|
+| StreamVault           | 470              | 622               | 24,106             | 48,530              |
+╰-----------------------+------------------+-------------------+--------------------+---------------------╯
+
+
+No files changed, compilation skipped
+
+Ran 36 tests for test/BackedStreamsRegistry.t.sol:BackedStreamsRegistryTest
+[PASS] testFuzz_GrantsRespectCollateralCapAndEnvelope(uint256,uint256,uint256,uint256,uint256,uint256) (runs: 512, μ: 1756755, ~: 1817188)
+[PASS] testFuzz_OpeningPriceMonotonicDecayAndFloor(uint256,uint256) (runs: 512, μ: 2329403, ~: 2257692)
+[PASS] test_AccessControlUnanimityGuardsAndDirectVaultProtection() (gas: 816624)
+[PASS] test_ChallengerBondFloorAndPercentageAndTimeoutAcquittal() (gas: 1433006)
+[PASS] test_CloseIdleDrainsF02PayableRowAndUnlocksMultiBackerCollateral() (gas: 1729695)
+[PASS] test_CloseIdleRejectsFrozenChallengedAndPendingEscrow() (gas: 2925224)
+[PASS] test_ConstructorRejectsInvalidConfig() (gas: 1867949)
+[PASS] test_DoubleCollectInSameQuarterNeverExceedsGrant() (gas: 1867708)
+[PASS] test_DropExitingShareLivenessHelperWhenNoNewInstallRuns() (gas: 1370656)
+[PASS] test_EarlyCollectBeforeNextQuarterBindStillHoldsEscrowTwoFullQuarters() (gas: 2383091)
+[PASS] test_ExactRoundingAndSingleWeiDustConservation() (gas: 4499060)
+[PASS] test_ExitingStreamCanStillBeChallengedAndSlashedBeforeFinishExit() (gas: 2170536)
+[PASS] test_F2SecondProposalInSameQuarterCannotRefillGrant() (gas: 2180996)
+[PASS] test_FinishExitDrainsFoldedF02PayableRow() (gas: 1739348)
+[PASS] test_FreezeStopsBadStreamSameMessageWithoutDisturbingHonestStream() (gas: 2887045)
+[PASS] test_FrozenStreamCollectBurnsAccrualAndBlocksMaturedEscrowUntilAcquit() (gas: 2129182)
+[PASS] test_GrantsFormulaProRataScalingAndOracleCeilingSafety() (gas: 1846343)
+[PASS] test_MaxHosted63HardCapAndIdleClosureFreesRow() (gas: 22962142)
+[PASS] test_MockF02RevertsWhenPayableRowsExceed128WithoutDrain() (gas: 27836342)
+[PASS] test_OpeningPriceClimbDecayAndTableSquattingDefense() (gas: 26570054)
+[PASS] test_OpeningPriceSlippageAndOverpaymentRefund() (gas: 510905)
+[PASS] test_OrderlyExitHoldsCollateralUntilLastEscrowVests() (gas: 2362540)
+[PASS] test_PairExclusivityAcrossHostedStreamsSraAndVaultRejection() (gas: 1145601)
+[PASS] test_PauseBurnsEntireOpenStreamAndCancelsPendingProposal() (gas: 1764954)
+[PASS] test_ProRataScalingWhenWantedExceedsEnvelope() (gas: 3727450)
+[PASS] test_QuarterRolloverExpiresPendingProposalBeforeAnotherInstall() (gas: 1122332)
+[PASS] test_QuarterZeroAllowsOneZeroCapacityProposalWithoutAPrice() (gas: 6103754)
+[PASS] test_ReentrancyBlockedOnWithdrawClaimCollateralAndOpenRefund() (gas: 2681045)
+[PASS] test_RevertingChallengerContractCannotDoSSlash() (gas: 1046344)
+[PASS] test_SetGovernancePriceRequiresUnanimityAndEnforcesFloor() (gas: 130032)
+[PASS] test_SevenDayHoldAndFreezeDuringHoldBurnsShareInsteadOfRedistributing() (gas: 1817527)
+[PASS] test_SeventySlashesNeverLeakPayableRows() (gas: 99408027)
+[PASS] test_SlashCannotRedirectChallengerBountyAndZeroBeneficiaryBurnsAll() (gas: 1425775)
+[PASS] test_VolumeDisputeResolutionOverridesPostedVolume() (gas: 1111718)
+[PASS] test_ZeroCapacityVestsEscrowAndFreesExitAndIdleSlots() (gas: 3761849)
+[PASS] test_ZeroCustodySwaAndSraHoldZeroBalanceAcrossFullLifecycle() (gas: 1960941)
+Suite result: ok. 36 passed; 0 failed; 0 skipped; finished in 48.09ms (140.93ms CPU time)
+
+Ran 1 test for test/BackedStreamsRegistryInvariant.t.sol:BackedStreamsRegistryInvariantTest
+[PASS]
+BackedStreamsRegistryInvariantTest invariants:
+[PASS] invariant_AccountingMirrorsMatchPerStreamState
+[PASS] invariant_ActivePayableRowsBoundedByLiveVaults
+[PASS] invariant_AtMostOneProposalAndInstallPerQuarter
+[PASS] invariant_ClaimedInQuarterNeverExceedsGrant
+[PASS] invariant_ContractSolvency
+[PASS] invariant_F02ShareMapIntegrity
+[PASS] invariant_FrozenStreamNeverRefundsOperatorOrBacker
+[PASS] invariant_GlobalWeiConservation
+[PASS] invariant_LiveVaultCountBounded
+[PASS] invariant_ZeroCustodySwaAndSra
+ BackedStreamsRegistryInvariantTest invariants (runs: 256, calls: 32768, reverts: 0)
+
+╭-----------------+--------------------+-------+---------+----------╮
+| Contract        | Selector           | Calls | Reverts | Discards |
++===================================================================+
+| RegistryHandler | actAcquit          | 1616  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actAdvanceBlocks   | 1723  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actAskExit         | 1604  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actAwardRewards    | 1483  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actBack            | 1582  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actBindQuarter     | 1638  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actChallenge       | 1677  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actClaimCollateral | 1623  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actCloseIdle       | 1640  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actCollect         | 1643  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actFinishExit      | 1599  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actFreeze          | 1649  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actInstall         | 1693  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actOpen            | 1653  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actPause           | 1618  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actPostVolume      | 1676  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actPropose         | 1679  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actSlash           | 1683  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actUnpause         | 1621  | 0       | 0        |
+|-----------------+--------------------+-------+---------+----------|
+| RegistryHandler | actWithdraw        | 1668  | 0       | 0        |
+╰-----------------+--------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 38.82s (38.82s CPU time)
+
+Ran 2 test suites in 38.83s (38.87s CPU time): 37 tests passed, 0 failed, 0 skipped (37 total tests)

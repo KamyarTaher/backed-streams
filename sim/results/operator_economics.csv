@@ -1,0 +1,9 @@
+case,apr,quarter_rate,grant_fil,principal_fil,deposit_epoch,upfront_epoch,escrow_release_epoch,principal_refund_epoch,delayed_refund_epoch,steady_support_fil,npv_fil,npv_plus_1q_fil,volume_usd,pool_fil,opening_floor_fil,price_at_setting_usd,price_at_release_usd,gross_usd,realized_usd,principal_at_setting_usd,principal_at_release_usd,unique_tx_log_pairs,payers,top_payer_pct,settlement_axlUSDC,last_payment_epoch,nominal_fees_usd,hypothetical_85pct_fees_usd
+one_grant,0.055,0.01375,1,5.555556,7834111,8097085,8623033,8623033,8886007,0.901611,0.742168,0.66984,,,,,,,,,,,,,,,,
+one_grant,0.1,0.025,1,5.555556,7834111,8097085,8623033,8623033,8886007,0.821111,0.541332,0.415505,,,,,,,,,,,,,,,,
+one_grant,0.2,0.05,1,5.555556,7834111,8097085,8623033,8623033,8886007,0.642222,0.125088,-0.10344,,,,,,,,,,,,,,,,
+grant_setting,,,9069.862886347815636897,60000,,,,,,,,,8000,88039,100,0.441021,0.441021,4000.00,4000.00,26461.26,26461.26,,,,,,,
+grant_setting,,,10800,60000,,,,,,,,,8000,88039,100,0.220510,0.22051,2381.51,2381.51,13230.60,13230.60,,,,,,,
+grant_setting,,,10800,60000,,,,,,,,,8000,88039,100,0.088204,0.088204,952.60,952.60,5292.24,5292.24,,,,,,,
+mid_quarter_50pct_drop,,,9069.862886347815636897,60000,,,,,,,,,8000,88039,100,0.441021,0.2205105,4000.00,2400.00,26461.26,13230.63,,,,,,,
+q1_to_date,,,,,,,,,,,,,103341.78,,,,,,,,,514,2,99.654997,103341.786519,6667046,516.709155,439.20

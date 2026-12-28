@@ -1,0 +1,24 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = []
+remappings = ["fvm-solidity/=fvm-solidity/"]
+solc = "0.8.36"
+via_ir = false
+optimizer = true
+optimizer_runs = 2000
+bytecode_hash = "none"
+cbor_metadata = false
+fs_permissions = [{ access = "read", path = "./vectors.bin" }]
+gas_limit = "18446744073709551615"
+memory_limit = 1073741824
+
+[profile.default.lint]
+lint_on_build = false
+
+[profile.default.invariant]
+runs = 256
+depth = 64
+fail_on_revert = true
+shrink_run_limit = 0

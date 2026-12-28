@@ -1,0 +1,19 @@
+{
+  "taken_at": "2026-12-27T19:56:54Z",
+  "fil_usd": 0.441021,
+  "reward_per_epoch_fil": 19.515814948573123,
+  "one_point_per_quarter_fil": 51321.51920286068,
+  "one_point_per_quarter_usd": 22633.867720364822,
+  "service_accrued_fil": 268360.7716285341,
+  "service_predicted_fil": 268586.7540741991,
+  "service_gap_pct": 0.08420844980199238,
+  "w2_observed": 0.08771153870352628,
+  "w2_model": 0.0877116178785826,
+  "volume_usd": 103341.78,
+  "fees_usd": 516.709155,
+  "fee_capped_payout_usd": 439.20278175,
+  "fee_capped_payout_points": 0.025572927495171864,
+  "service_usd_per_dollar_settled": 1.1452554413557394,
+  "volume_needed_for_one_point_usd": 5325615.934203487,
+  "payers": 2
+}

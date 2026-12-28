@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backedstreams"
+version = "0.1.0"
+description = "Model of automatic new streams for Filecoin's Stream Weights Actor (FIP-0118)"
+requires-python = ">=3.11"
+license = { text = "MIT OR Apache-2.0" }
+dependencies = ["numpy>=2.0", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools]
+packages = ["backedstreams"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

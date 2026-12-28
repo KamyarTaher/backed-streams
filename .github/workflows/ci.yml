@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]" numpy==2.5.5 matplotlib==3.11.2 pillow==13.0.0
+      - run: python -m pytest -v
+      - run: python -m backedstreams.run
+      - run: python -m backedstreams.vectors
+      - name: Check 16/21 cross-platform deterministic results, 64 wire vectors, and 5 PNG charts
+        run: |
+          git diff --exit-code -- 'results/*.csv' 'results/*.json' 'results/*.md' solidity/EnvelopeVectors.sol
+          test -z "$(git ls-files --others --exclude-standard -- results/)"
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          expected = {
+              "1_gap.png": (1700, 833),
+              "2_room.png": (1700, 782),
+              "3_attacks.png": (1700, 850),
+              "4_exposure.png": (1700, 765),
+              "5_wrong_guess.png": (1700, 799),
+          }
+          results = Path("results")
+          deterministic = sorted(
+              p for p in results.iterdir() if p.is_file() and p.suffix in {".csv", ".json", ".md"}
+          )
+          assert len(deterministic) == 16, f"Expected 16 deterministic result files, got {len(deterministic)}"
+          pngs = sorted(p.name for p in results.glob("*.png"))
+          assert pngs == sorted(expected), f"Unexpected PNG set: {pngs}"
+          for name, dims in expected.items():
+              path = results / name
+              assert path.stat().st_size > 0, f"Empty PNG: {name}"
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  assert im.format == "PNG", f"Not PNG: {name}"
+                  assert im.size == dims, f"{name}: expected {dims}, got {im.size}"
+          print("Verified 16/21 byte-exact data/report files + 5 valid PNG charts")
+          PY
+
+  solidity:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sim
+    env:
+      FOUNDRY_PROFILE: ci
+      FOUNDRY_FUZZ_RUNS: 256
+      FOUNDRY_INVARIANT_RUNS: 256
+      FOUNDRY_INVARIANT_DEPTH: 500
+      REQUIRE_HALMOS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install halmos==0.3.3
+      - run: bash solidity/run.sh
+
+  registry:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sim/solidity/registry
+    env:
+      FOUNDRY_OFFLINE: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - run: forge fmt --check
+      - run: forge build --sizes
+      - run: forge test -vv
+
+  proofs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r proofs/requirements.txt
+      - run: bash proofs/run_proofs.sh
+
+  explorer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: explorer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: python3 -B build_data.py --check
+      - run: REQUIRE_BROWSER=1 python3 -B test_explorer.py

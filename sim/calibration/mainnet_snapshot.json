@@ -1,0 +1,55 @@
+{
+  "taken_at": "2026-12-27T19:56:54Z",
+  "f02": {
+    "late": {
+      "height": 6669823,
+      "this_epoch_reward": "19515814948573122590",
+      "total_minted_reward": "414033059494956852108652439",
+      "total_explicit_minted": "268360771628534082247306",
+      "total_burn_minted": "967876",
+      "streams_root": "bafy2bzaced7dnjx3w4wwd7umkctny2wumw2unorubrscwweusudvuho4emyfu"
+    },
+    "early": {
+      "height": 6667423,
+      "this_epoch_reward": "19548364554352623396",
+      "total_minted_reward": "413986908015817469912110622",
+      "total_explicit_minted": "264312754379775174635676",
+      "total_burn_minted": "956189",
+      "streams_root": "bafy2bzacebjynyyffavwdkm2veiub37o7pxopmnjde4htnvqzlyudj5xfdyoo"
+    },
+    "streams": [
+      {
+        "id": 1,
+        "weight": {
+          "v_start": 950000000000000000,
+          "slope": -190132864846,
+          "t_start": 6470280,
+          "floor": 500000000000000000,
+          "cap": 950000000000000000
+        },
+        "explicit": false
+      },
+      {
+        "id": 2,
+        "weight": {
+          "v_start": 50000000000000000,
+          "slope": 190132864846,
+          "t_start": 6470280,
+          "floor": 50000000000000000,
+          "cap": 100000000000000000
+        },
+        "explicit": true
+      }
+    ],
+    "tombstones": 0,
+    "queue": 0
+  },
+  "fil_usd": 0.441021,
+  "filecoin_pay_q1_to_date": {
+    "volume_usd": 103341.78,
+    "settlements": 514,
+    "network_fees_usd": 516.709155,
+    "payers": 2,
+    "largest_payer_share": 0.996549967036476
+  }
+}

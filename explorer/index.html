@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Explore Filecoin reward capacity, operator cash flows and the evidence needed before allocating issuance to Backed Streams.">
+  <title>Backed Streams | Automatic f02 reward-stream registration</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle fill='%232652dc' cx='20' cy='20' r='20'/%3E%3Cpath d='M8 24C20 24 18 10 31 10M9 30C22 30 20 16 32 16' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to results</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#lifetime">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="currentColor"/>
+          <path d="M8 24C20 24 18 10 31 10M9 30C22 30 20 16 32 16" stroke="white" stroke-width="3.5" fill="none"/>
+        </svg>
+        <span>Backed Streams</span>
+      </a>
+      <span class="project" id="project"></span>
+      <div class="actions">
+        <span id="snapshot"></span>
+        <button class="button" type="button" id="download" aria-label="Download full data bundle as JSON">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <span>Download data</span>
+        </button>
+        <button class="button" type="button" id="theme" aria-label="Toggle dark mode">
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="wrap" aria-label="Research panels">
+      <a href="#lifetime" aria-current="page"><span>01</span><span class="full">Funding horizon</span><span class="short">Horizon</span></a>
+      <a href="#headroom"><span>02</span><span class="full">Headroom</span><span class="short">Burn</span></a>
+      <a href="#economics"><span>03</span><span class="full">Operator economics</span><span class="short">Costs</span></a>
+      <a href="#pilot"><span>04</span><span class="full">Blind pilot</span><span class="short">Pilot</span></a>
+      <a href="#verification"><span>05</span><span class="full">Verification</span><span class="short">Checks</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript>Enable JavaScript to use the controls. The full snapshot is available in <a href="data.json">data.json</a>.</noscript>
+    <p id="loading" role="status">Loading the local snapshot. Keep data.js and app.js beside this page.</p>
+    <article id="lifetime" hidden>
+      <div class="intro">
+        <div>
+          <h1>Funded lifetime &amp; f02 promotion</h1>
+          <p>How much FIL remains when a service can move from the shared pool to its own reward stream?</p>
+        </div>
+        <button class="plain" id="reset" type="button">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Reset scenario
+        </button>
+      </div>
+      <div class="card">
+        <div class="controls" id="lifetime-controls"></div>
+        <div class="horizon">
+          <section class="plot">
+            <div class="section-heading">
+              <h2>Pool capacity <span class="unit">FIL per period</span></h2>
+              <div class="legend">
+                <span class="key">Qualifying</span><span class="key mint">After hold</span><span class="key striped">Hold</span>
+              </div>
+            </div>
+            <div id="timeline"></div>
+            <div class="plot-foot" id="first"></div>
+          </section>
+          <section class="readout" id="promotion" aria-live="polite"></section>
+        </div>
+        <div class="insight">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></svg>
+          <p id="finding"></p>
+        </div>
+      </div>
+      <p class="note" id="upper-bound"></p>
+      <details class="card">
+        <summary>Inspect epochs and exact period amounts</summary>
+        <div class="detail-body" id="period-table"></div>
+      </details>
+      <section class="card section">
+        <div class="section-heading"><h2>When capacity reaches zero</h2><span class="tag">Fixed all-pass trace</span></div>
+        <ol class="steps" id="wind-down"></ol>
+        <p class="note">This fixed Python trace follows a dedicated slot and one hosted row through exit. The separate two-vault Solidity test returns 30,000 FIL and ends with zero liabilities.</p>
+      </section>
+      <details class="card">
+        <summary>How the registry selects a separate stream</summary>
+        <div id="selection" class="detail-body"></div>
+      </details>
+    </article>
+
+    <article id="headroom" hidden>
+      <div class="intro">
+        <div>
+          <h1>Headroom &amp; residual burn</h1>
+          <p>How much issuance could support operators, and how much would still burn?</p>
+        </div>
+      </div>
+      <div class="split">
+        <section class="card section">
+          <h2>Share of issuance</h2>
+          <p id="window" class="note"></p>
+          <div class="range">
+            <label for="share">Residual share offered</label>
+            <output for="share" id="share-value"></output>
+            <input type="range" id="share" min="0" step="1">
+            <div class="endpoints"><span>0%</span><span id="max-share"></span></div>
+          </div>
+          <div id="headroom-chart"></div>
+          <p class="note">Backed Streams updates open weight in the service gate batch. The naive reserve holds one full service step back. With zero allocation, the full residual burns.</p>
+        </section>
+        <section class="card section" aria-live="polite">
+          <div class="section-heading"><h2>Quarterly FIL flows</h2><span class="tag">Fixed take-up</span></div>
+          <div id="flows"></div>
+          <p class="note" id="flow-note"></p>
+        </section>
+      </div>
+      <section class="card section">
+        <div class="section-heading"><h2>Three-year market simulation</h2><span class="tag">Fixed reference</span></div>
+        <div id="market"></div>
+      </section>
+    </article>
+
+    <article id="economics" hidden>
+      <div class="intro">
+        <div>
+          <h1>Operator economics</h1>
+          <p>What is one grant worth after the cost of locking FIL and a change in its dollar price?</p>
+        </div>
+      </div>
+      <div class="split">
+        <section class="card section">
+          <h2>Cost of locked principal</h2>
+          <div id="apr-controls"></div>
+          <div id="returns" aria-live="polite"></div>
+          <details>
+            <summary>Discounted cash flows and exclusions</summary>
+            <div id="discount" class="detail-body"></div>
+          </details>
+        </section>
+        <section class="card section">
+          <h2>Price stress</h2>
+          <div id="price-controls"></div>
+          <label class="check"><input type="checkbox" id="drop"><span id="drop-label"></span></label>
+          <div id="stress" aria-live="polite"></div>
+          <p class="note" id="stress-note"></p>
+        </section>
+      </div>
+      <section class="card section">
+        <div class="section-heading"><h2>Filecoin Pay concentration</h2><span class="tag">Partial Q1 snapshot</span></div>
+        <div id="concentration"></div>
+      </section>
+    </article>
+
+    <article id="pilot" hidden>
+      <div class="intro">
+        <div>
+          <h1>Blind Calibration pilot</h1>
+          <p>How many timely rulings would support the candidate detection rate in an illustrative sample?</p>
+        </div>
+      </div>
+      <div class="split">
+        <section class="card section">
+          <h2>Exact confidence interval</h2>
+          <p class="note" id="endpoint"></p>
+          <div class="range">
+            <label for="upheld">Cases upheld on time</label>
+            <output for="upheld" id="upheld-value"></output>
+            <input type="range" id="upheld" min="0" step="1">
+            <div class="endpoints"><span>0</span><span id="trials"></span></div>
+          </div>
+          <div id="interval" aria-live="polite"></div>
+          <div id="boundary"></div>
+          <p class="note" id="power"></p>
+        </section>
+        <section class="card section">
+          <h2>Decision rule to preregister</h2>
+          <div id="decision"></div>
+        </section>
+      </div>
+      <section class="card section">
+        <h2>Calibration and mainnet clocks</h2>
+        <div id="clocks"></div>
+      </section>
+    </article>
+
+    <article id="verification" hidden>
+      <div class="intro">
+        <div>
+          <h1>Verification &amp; conformance</h1>
+          <p>Reported local checks, actor records and the SHA-256 digest of each input.</p>
+        </div>
+      </div>
+      <div id="ledger" class="ledger"></div>
+      <p class="note" id="scope"></p>
+      <section class="card section">
+        <div class="section-heading">
+          <h2>Wire record inspector</h2>
+          <label class="select">Record <select id="record"></select></label>
+        </div>
+        <div id="wire"></div>
+      </section>
+      <details class="card" id="provenance">
+        <summary>Source files and SHA-256 digests</summary>
+        <div class="detail-body" id="sources"></div>
+      </details>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a class="status" id="recommendation" href="#pilot"></a>
+    <a class="plain" href="#verification" id="revision"></a>
+  </footer>
+</body>
+</html>
