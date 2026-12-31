@@ -11,7 +11,34 @@ Automatic `f02` reward-stream registration from settled Filecoin Pay activity.
 
 [Inspect the two rows](sim/results/funded_lifetime.csv) for launch check 5, scenarios `all_pass` and `q6_miss`. The 20 rows combine five launch dates with four gate paths. Each row compares two qualification periods, giving [40 cases in the explorer](https://kamyartaher.github.io/backed-streams/#lifetime). These are model capacities. Mainnet payments would depend on future activity and approvals.
 
-**What runs today.** The proxy exercise uses mock actor inputs. The hosted registry has separate tests. The integrated path, fork rehearsal, Lotus devnet receipts and blind pilot remain open. [Generated results](sim/results/RESULTS.md) · [CI runs](https://github.com/KamyarTaher/backed-streams/actions/workflows/ci.yml)
+## Follow one vault from settlement to closure
+
+Run from the repository root with Git, Python 3.11+ and Foundry 1.11.0. The [runner](sim/solidity/integration/run.sh) fetches pinned Solstice sources and uses Solc 0.8.36. For offline use, install the compiler first and set `SOLSTICE_SOURCE` to an initialized [Solstice checkout](https://github.com/filecoin-project/solstice/tree/7fb7b4eda6d0718dcad70f0603af5484d144a966).
+
+```sh
+bash sim/solidity/integration/run.sh
+```
+
+The [input script](sim/solidity/integration/activity.py) checks the 514 transaction/log pairs in the [partial Q1 Filecoin Pay projection](sim/calibration/q1_counted.csv). It distributes payer group 2's 15 positive axlUSDC amounts at par across four **synthetic** quarters, using each once. Only the amounts come from Q1. Attribution to this vault, the reporting calendar, price, pool estimates, service gate inputs and block awards are simulated.
+
+The [Foundry test](sim/solidity/integration/Settlement.t.sol) runs the hosted Solidity registry and patched Solstice proxy against one mock f02 ledger. It checks the installed grants against Python. The eligibility mock uses host 100's installed shares. Each must reach 10% of the whole pool for four consecutive quarters. Here Q2 misses and Q3–Q10 pass. Changing only the pool estimate gives two outcomes.
+
+| Mock quarterly pool | Smallest approved share | Decision |
+|---|---:|---|
+| 88,039 FIL | 9.7259% | Q8 breaks the four-quarter streak. No registration. |
+| 80,000 FIL | 10.7032% | ID 101 opens after the 20,160-epoch hold. |
+
+In the second case, a test keeper removes the vault from host 100 when ID 101 activates. At 50% consensus and 50% service, another hold retires ID 101. Host 100 remains at zero weight with its full share assigned to burn. The registry collects the final ID 101 award through the same vault and charges both awards to one grant. It vests escrow and returns 60,000 FIL of mock principal to the backer, ending with zero liabilities.
+
+## Rehearse the proxy upgrades separately
+
+```sh
+bash sim/solidity/integration/run.sh --fork
+```
+
+This runs Solstice's [Rehearse.s.sol](https://github.com/filecoin-project/solstice/blob/7fb7b4eda6d0718dcad70f0603af5484d144a966/script/Rehearse.s.sol) with the patch on a local fork of Filecoin mainnet. It reads public GLIF state at block `6679455`, checks the block hash and broadcasts nothing. On 31 December 2026 both proxies enforced the hold and changed implementation locally. The Service Rewards Actor (SRA) activation epoch stayed at 6,470,280 and its orchestrator and admitted counts stayed at one. If the endpoint prunes that state, `--fork <block-number>` selects a different height and prints its hash. That is a separate observation.
+
+**Evidence still needed.** The lifecycle uses mock f02 and SRA actors and a test-only writer and handoff for one vault. The fork checks the proxy upgrades only. Reconciled receipts, multi-vault routing, full wire and fork comparisons, the pinned actor bundle, Lotus devnet receipts and the blind pilot remain open. [Milestone 2 criteria](sim/SPEC.md#evidence-still-required-in-milestone-2) · [Generated results](sim/results/RESULTS.md) · [CI runs](https://github.com/KamyarTaher/backed-streams/actions/workflows/ci.yml)
 
 ## Explore the design
 
