@@ -34,7 +34,7 @@ The upstream Solstice invariant is a Service Rewards Actor (SRA) campaign. The r
 
 ## Reproduce locally
 
-Run from this directory. Python 3.11+ is required. Use Python 3.12 and the [CI pins](../.github/workflows/ci.yml) (or standalone [sim workflow](.github/workflows/ci.yml)) to match CI. When `sim/` and `explorer/` are published side by side in one repository, GitHub Actions runs the root `.github/workflows/ci.yml` across Python, Solstice, Registry, Proofs and Explorer, and every `../explorer` link resolves directly. Charts use Matplotlib's bundled DejaVu Sans. Reproduction reads the frozen inputs and leaves the live indexer alone.
+Run from this directory. Python 3.11+ is required. Use Python 3.12 and the [CI pins](../.github/workflows/ci.yml) to match CI. When `sim/` and `explorer/` are published side by side in one repository, GitHub Actions runs the root `.github/workflows/ci.yml` across Python, Solstice, Registry, Proofs and Explorer, and every `../explorer` link resolves directly. Charts use Matplotlib's bundled DejaVu Sans. Reproduction reads the frozen inputs and leaves the live indexer alone.
 
 ```bash
 python3.12 -m venv .venv
