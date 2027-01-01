@@ -76,7 +76,7 @@ jobs:
           python-version: "3.12"
       - run: pip install halmos==0.3.3
       - run: bash solidity/run.sh
-      - name: Replay one hosted vault through promotion and exhaustion with mock actors
+      - name: Replay one and four vaults with mock actors and reject broken handoffs
         run: bash solidity/integration/run.sh
 
   registry:

@@ -30,6 +30,24 @@ The [Foundry test](sim/solidity/integration/Settlement.t.sol) runs the hosted So
 
 In the second case, a test keeper removes the vault from host 100 when ID 101 activates. At 50% consensus and 50% service, another hold retires ID 101. Host 100 remains at zero weight with its full share assigned to burn. The registry collects the final ID 101 award through the same vault and charges both awards to one grant. It vests escrow and returns 60,000 FIL of mock principal to the backer, ending with zero liabilities.
 
+## What happens to the other vaults?
+
+The same command runs a [four-vault replay](sim/solidity/integration/Routing.t.sol). A uses the amounts above in a separate run. B, C and D have synthetic volumes. The last award before D joins goes only to A, B and C. At the Q9 hold expiry the registry installs four grants against an 80,000 FIL pool.
+
+A and B qualify for IDs 101 and 102. Each later requests exit. C and D keep their approved fractions of the whole pool. Their fractions **within host 100** change as each dedicated weight takes effect or returns. The test keeper divides each approved whole-pool share by the remaining host fraction and rounds down again. Unassigned shares go to f099.
+
+| After the hold | C on host 100 (10¹⁸ units) | D on host 100 (10¹⁸ units) |
+|---|---:|---:|
+| D joins | 68,862,968,727,679,634 | 19,459,461,921,881,270 |
+| A moves to 101 | 77,116,982,716,896,435 | 21,791,900,878,456,178 |
+| B moves to 102 | 87,127,942,821,774,598 | 24,620,821,858,217,041 |
+| 101 closes, 102 stays | 76,736,225,520,595,348 | 21,684,305,601,926,587 |
+| 102 closes | 68,862,968,727,679,634 | 19,459,461,921,881,270 |
+
+An [independent Python calculation](sim/solidity/integration/routing.py) uses exact fractions to predict the grants, weights, shares, burns and claims. The replay awards blocks one epoch before and at each slot change. The keeper updates the map and collects old balances before the activation block's award. The test checks all four withdrawals and the return of 240,000 mock FIL with zero liabilities. A separate oversized award puts A one attoFIL above its combined grant and checks the excess burns.
+
+Nine deliberately broken keepers must fail at the expected share or claim. They switch early or late, leave two routes, skip scaling, round up, combine two floors, swap recipients, restore the full budget while 102 is live or skip the last 101 claim.
+
 ## Rehearse the proxy upgrades separately
 
 ```sh
@@ -38,7 +56,7 @@ bash sim/solidity/integration/run.sh --fork
 
 This runs Solstice's [Rehearse.s.sol](https://github.com/filecoin-project/solstice/blob/7fb7b4eda6d0718dcad70f0603af5484d144a966/script/Rehearse.s.sol) with the patch on a local fork of Filecoin mainnet. It reads public GLIF state at block `6679455`, checks the block hash and broadcasts nothing. On 31 December 2026 both proxies enforced the hold and changed implementation locally. The Service Rewards Actor (SRA) activation epoch stayed at 6,470,280 and its orchestrator and admitted counts stayed at one. If the endpoint prunes that state, `--fork <block-number>` selects a different height and prints its hash. That is a separate observation.
 
-**Evidence still needed.** The lifecycle uses mock f02 and SRA actors and a test-only writer and handoff for one vault. The fork checks the proxy upgrades only. Reconciled receipts, multi-vault routing, full wire and fork comparisons, the pinned actor bundle, Lotus devnet receipts and the blind pilot remain open. [Milestone 2 criteria](sim/SPEC.md#evidence-still-required-in-milestone-2) · [Generated results](sim/results/RESULTS.md) · [CI runs](https://github.com/KamyarTaher/backed-streams/actions/workflows/ci.yml)
+**Evidence still needed.** Both lifecycles use mock f02 and SRA actors and a test-only writer and keeper. The fork checks the proxy upgrades only. Reconciled receipts, enforced handoff ordering across real actor calls, full wire and fork comparisons, the pinned actor bundle, Lotus devnet receipts and the blind pilot remain open. [Milestone 2 criteria](sim/SPEC.md#evidence-still-required-in-milestone-2) · [Generated results](sim/results/RESULTS.md) · [CI runs](https://github.com/KamyarTaher/backed-streams/actions/workflows/ci.yml)
 
 ## Explore the design
 

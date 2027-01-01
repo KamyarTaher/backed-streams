@@ -31,7 +31,7 @@ contract MockWriter is Registry, IF02OpenStream {
 }
 
 /// Expose one internal operation to the test keeper at the activation epoch.
-/// One vault only. No other host shares need renormalizing.
+/// The caller must renormalize surviving rows before the next award.
 contract MockHandoffRegistry is BackedStreamsRegistry {
     constructor(IF02OpenStream writer, ISraPairRegistry pairs, address a, address b)
         BackedStreamsRegistry(writer, pairs, 100, a, b, msg.sender, 5, 0, defaultRegistryParams())

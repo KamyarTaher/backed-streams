@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Default: one local Foundry test. --fork runs only the read-only proxy rehearsal.
+# Default: local Foundry replays. --fork runs only the read-only proxy rehearsal.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 revision=7fb7b4eda6d0718dcad70f0603af5484d144a966
@@ -44,14 +44,19 @@ if [[ ${1:-} == --fork ]]; then
     exit
 fi
 
-cp "$here/../OpenStreamGate.t.sol" "$here/../EnvelopeVectors.sol" "$here/Settlement.t.sol" test/
+cp "$here/../OpenStreamGate.t.sol" "$here/../EnvelopeVectors.sol" "$here/Settlement.t.sol" "$here/Routing.t.sol" test/
 mkdir -p test/registry/test/utils
 cp -R "$here/../registry/src" test/registry/
 cp "$here/../registry/test/utils/FoundryTest.sol" test/registry/test/utils/
 MOCK_PERIODS="$(PYTHONPATH="$here/../.." python3 -B "$here/activity.py")"
-export MOCK_PERIODS
-echo "Mock f02, SRA, attribution, calendar, price and pool. Four synthetic periods from partial Q1."
+MOCK_ROUTES="$(python3 -B "$here/routing.py" <<< "$MOCK_PERIODS")"
+export MOCK_PERIODS MOCK_ROUTES
+echo "Mock actors, attribution, calendar, price and pool. Partial Q1 amounts for A, synthetic peers."
 # The registry needs via-IR. Keep the upstream build and size checks on their own profile.
-test_name=test_SettledPayToHostPromotionAndExhaustion
-forge test --via-ir --match-contract '^SettlementTest$' --match-test "$test_name" --color never -vv | tee result.log
-grep -Fq "[PASS] $test_name()" result.log
+tests=(test_SettledPayToHostPromotionAndExhaustion test_FourVaultHandoffs test_CrossRouteGrantCap test_RejectsBadHandoffs)
+filter="$(IFS='|'; echo "${tests[*]}")"
+forge test --via-ir --match-contract '^(Settlement|Routing)Test$' \
+    --match-test "^($filter)\(\)$" --color never -vv | tee result.log
+for name in "${tests[@]}"; do
+    grep -Fq "[PASS] $name()" result.log
+done
