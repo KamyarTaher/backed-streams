@@ -1,8 +1,22 @@
 # Backed Streams (Filecoin R&D RFP 5)
 
-Automatic `f02` reward-stream registration from settled Filecoin Pay activity.
+Can the Stream Weights Actor open a separate `f02` reward stream for a service that can prove its payments in time? [Proposed rule](sim/SPEC.md) · [Changes since filing](POST-FILING.md)
 
-**Can a service qualify while there is still something to earn?** A hosted service shares stream 100. Only promotion opens its own stream. In the fixed-reward simulation, a start just after the Q5 check gives two different answers.
+## Check one day of Warm Storage
+
+```sh
+python3 -B reconciliation/replay.py
+```
+
+Run offline from this directory on Python 3.9 or later, with no additional packages. The [operator guide](reconciliation/README.md) follows one day on Filecoin mainnet from payment to dataset and registry. [Find a rail](reconciliation/records.csv) or [check a payer and operator](reconciliation/pairs.csv).
+
+**475 Warm Storage records, 329 positive, none credited to a new stream.** The positive events total 9.246282698858361226 USDFC. The other 146 settled zero. A later declaration could still claim earlier activity for the current service stream. The replay keeps those sums on hold, excludes 39 events already assigned to FIL GTM and separates two other operators' payments. Matching totals alone missed a repeated zero and an omitted zero in one indexer read.
+
+## Compare two and four quarters
+
+**171,646.05 FIL** of whole-pool capacity remains after a two-quarter trial and the seven-day hold in the Q5 all-pass simulation. The proposed four-quarter rule leaves **0 FIL**. [Open the explorer](explorer/index.html) to compare both choices on the same path. A shorter trial gives less time to check who earned the volume. These ceilings apply to the entire pool at a fixed block reward.
+
+A hosted service earns a share of stream 100. Only promotion opens its own stream. Under the four-quarter rule, a single missed gate changes the outcome for the same launch.
 
 | Gate path | Funded periods before exhaustion | Pool left after four quarters and the promotion hold | 10% position before its own limits |
 |---|---:|---:|---:|
@@ -13,7 +27,7 @@ Automatic `f02` reward-stream registration from settled Filecoin Pay activity.
 
 ## Follow one vault from settlement to closure
 
-Run from the repository root with Git, Python 3.11+ and Foundry 1.11.0. The [runner](sim/solidity/integration/run.sh) fetches pinned Solstice sources and uses Solc 0.8.36. For offline use, install the compiler first and set `SOLSTICE_SOURCE` to an initialized [Solstice checkout](https://github.com/filecoin-project/solstice/tree/7fb7b4eda6d0718dcad70f0603af5484d144a966).
+Run from the repository root with Git, Python 3.11+ and Foundry 1.11.0. The [runner](sim/solidity/integration/run.sh) fetches pinned Solstice sources and uses Solc 0.8.36. On a Mac with an older system Python, the runner also looks for python3.13, python3.12 and python3.11. Set `PYTHON` to a compatible interpreter to select it explicitly. For offline use, install the compiler first and set `SOLSTICE_SOURCE` to an initialized [Solstice checkout](https://github.com/filecoin-project/solstice/tree/7fb7b4eda6d0718dcad70f0603af5484d144a966).
 
 ```sh
 bash sim/solidity/integration/run.sh

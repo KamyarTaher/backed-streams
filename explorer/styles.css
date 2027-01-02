@@ -120,6 +120,8 @@ nav a:hover, nav a[aria-current], nav a[aria-current] span { color: var(--blue);
 nav a[aria-current] { border-bottom-color: var(--blue-bar); }
 .intro { justify-content: space-between; margin: 34px 0 24px; }
 .intro p { color: var(--sub); margin-top: 7px; font-size: .97rem; }
+#comparison { text-wrap: pretty; }
+#comparison strong { color: var(--ink); white-space: nowrap; }
 #reset { flex: none; }
 .card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); min-width: 0; }
 article > .card + .card, article > .note + .card, .split + .card { margin-top: 16px; }

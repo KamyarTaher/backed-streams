@@ -19,6 +19,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[test]" numpy==2.5.5 matplotlib==3.11.2 pillow==13.0.0
+      - name: Reconcile the frozen Warm Storage day without a network
+        working-directory: .
+        run: |
+          python -B reconciliation/replay.py
+          python -B -m unittest discover -s reconciliation -v
       - run: python -m pytest -v
       - run: python -m backedstreams.run
       - run: python -m backedstreams.vectors

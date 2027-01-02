@@ -26,7 +26,7 @@ try {
 
 async function main() {
   const scratch = path.resolve(process.argv[2]);
-  assert.equal(path.dirname(scratch), __dirname);
+  assert.ok(path.basename(scratch).startsWith("backed-streams-browser-"));
   const profile = fs.mkdtempSync(path.join(scratch, "profile-"));
   const context = await chromium.launchPersistentContext(profile, {
     headless: true, offline: true, colorScheme: "light", acceptDownloads: true,
@@ -70,6 +70,15 @@ async function main() {
 
     assert.deepEqual(errors, []);
     assert.equal(await page.locator("article:visible").getAttribute("id"), "lifetime");
+    async function checkOpening() {
+      assert.equal(await page.inputValue('[name="launch"]:checked'), "5");
+      assert.equal(await page.inputValue('[name="scenario"]:checked'), "all_pass");
+      assert.equal(await page.inputValue('[name="qualification"]:checked'), "2");
+      assert.equal(await content("#promotion .amount"), "171,646.05 FIL");
+      assert.equal(await content("#promotion .state"), "2 funded periods");
+      assert.match(await content("#comparison"), /171,646.05 FIL.*2-quarter.*0.00 FIL.*proposed 4 quarters/);
+    }
+    await checkOpening();
     const cases = await page.evaluate(() => {
       const snapshot = JSON.parse(globalThis.BACKED_STREAMS_JSON);
       const query = selector => document.querySelector(selector);
@@ -81,6 +90,7 @@ async function main() {
         for (const q of snapshot.tables.parameters.capacity.qualification_periods) {
           pick("qualification", q);
           outputs.push({
+            comparison: Array.from(document.querySelectorAll("#comparison strong"), n => n.textContent),
             pool: query("#promotion .amount").textContent,
             status: query("#promotion .state").textContent,
             marker: query("#timeline .cut-label").textContent,
@@ -97,6 +107,7 @@ async function main() {
       const q = periods[i % periods.length];
       const row = t.funded_lifetime[Math.floor(i / periods.length)];
       assert.equal(result.pool, format(row["pool_after_promotion_" + q + "q_fil"]) + " FIL");
+      assert.deepEqual(result.comparison, [2, 4].map(k => format(row["pool_after_promotion_" + k + "q_fil"]) + " FIL"));
       assert.equal(result.bars, capacity.periods);
       assert.equal(result.marker, q + "Q threshold");
       assert.equal(result.first, row.period_1_fil);
@@ -105,6 +116,7 @@ async function main() {
       else assert.ok(result.status.startsWith(row["positive_promoted_periods_" + q + "q"] + " "));
     });
     await button("#reset");
+    await checkOpening();
     const defaultPool = await content("#promotion .amount");
     await page.check('[name="scenario"][value="q6_miss"]');
     assert.notEqual(await content("#promotion .amount"), defaultPool);

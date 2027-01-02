@@ -2,6 +2,8 @@
 
 This offline explorer follows a hosted service through qualification for a separate Filecoin f02 reward stream. It also compares residual burn, operator cash flows, blind-pilot decisions and local conformance results.
 
+On opening or reset, Q5 with all gates passing shows the two-quarter trial alongside the four-quarter proposal. The chart follows the selected duration. Both totals use the same launch, gate path and seven-day promotion hold.
+
 ## Open locally
 
 Open `index.html` directly in a browser. All calculations and downloads run on the device. The site uses plain JavaScript, system fonts and inline SVG. It has no external dependencies, analytics, service worker or API calls.

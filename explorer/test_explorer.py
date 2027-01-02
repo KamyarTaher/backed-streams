@@ -267,8 +267,8 @@ class ExplorerTests(unittest.TestCase):
         self.assertIn("connect-src 'none'", (HERE / "index.html").read_text())
 
     def test_browser(self):
-        # Keep browser profiles, downloads and Playwright scratch inside the explorer.
-        with TemporaryDirectory(prefix=".browser-", dir=HERE) as scratch:
+        # Isolate browser state outside the checkout, including offline runs.
+        with TemporaryDirectory(prefix="backed-streams-browser-") as scratch:
             env = dict(os.environ, TMPDIR=scratch, TMP=scratch, TEMP=scratch)
             result = subprocess.run(["node", "test_browser.cjs", scratch], cwd=HERE,
                                     env=env, text=True, capture_output=True)

@@ -160,6 +160,8 @@ function startExplorer(model) {
   const allocation = `${pilot.live_allocation_pct}% live allocation`;
   const shareLabel = pct(capacity.promoted_share_bps / 10000);
   const launch = capacity.launch_check;
+  const trial = Math.min(...capacity.qualification_periods);
+  const baseline = Math.max(...capacity.qualification_periods);
   const allPass = Object.keys(capacity.misses).find(key => !capacity.misses[key].length);
   const shortRevision = params.solstice_revision.slice(0, 7);
   text("project", `Filecoin R&D · Request ${design.request}`);
@@ -189,9 +191,8 @@ function startExplorer(model) {
   html("lifetime-controls",
     segment("launch", "Launch check", capacity.launch_checks.map(q => [q, `Q${q}`]), launch) +
     segment("scenario", "Service gates", gateChoices, allPass) +
-    segment("qualification", "Qualification", capacity.qualification_periods.map(q => [q, `${q}Q`]),
-      capacity.qualification_periods[0]));
-  text("upper-bound", `Upper bound at a fixed block reward and ${maxShare}% residual share. A staged migration, initial volume collection and operator take-up can reduce this window.`);
+    segment("qualification", "Qualification", [trial, baseline].map(q => [q, `${q}Q`]), trial));
+  text("upper-bound", `Model ceiling for the entire pool at a fixed block reward and ${maxShare}% residual share. A staged migration, initial volume collection and operator take-up can reduce this window.`);
 
   let horizon;
   function drawTimeline(fallbackWidth = 0) {
@@ -266,8 +267,12 @@ function startExplorer(model) {
     const scenario = selected("scenario");
     horizon = model.lifetime(q, scenario, +selected("qualification"));
     const { row, quarters, funded, qualified, promoted, after, periods, pool, position, duringHold, bars } = horizon;
+    const short = model.lifetime(q, scenario, trial);
+    const standard = model.lifetime(q, scenario, baseline);
+    html("comparison", `After the seven-day hold, the whole pool has <strong>${fil(short.pool)}</strong> left ` +
+      `with a ${trial}-quarter trial and <strong>${fil(standard.pool)}</strong> with the proposed ${baseline} quarters.`);
     const status = !qualified ? "Too few funded periods" : periods ? totalPeriods(periods) : "No funded periods";
-    html("promotion", `<h2>Pool after promotion</h2>
+    html("promotion", `<h2>Pool after the hold · ${quarters} quarters</h2>
       <div class="amount">${num(pool, 2)} <small>FIL</small></div>
       <div class="state ${periods ? "positive" : ""}">${status}</div>
       ${pairs([[`Launch pool · ${funded}Q`, fil(row.total_capacity_fil)],
@@ -285,6 +290,7 @@ function startExplorer(model) {
     } else {
       message = `The ${num(calendar.hold)}-epoch hold uses ${fil(duringHold)} of remaining capacity. A ${shareLabel} position could earn ${fil(position)} before recipient limits.`;
     }
+    if (quarters === trial) message += " The shorter trial is an alternative under study.";
     html("finding", `<strong>Q${q} · ${gateChoices.find(([key]) => key === scenario)[1]}.</strong> ${message}`);
     html("period-table", pairs([
       ["Launch check", num(row.check_epoch)], ["Request to register", num(row.register_epoch)],

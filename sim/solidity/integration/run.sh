@@ -8,6 +8,16 @@ if (( $# )) && ! [[ $1 == --fork && $# -le 2 && ${2:-0} =~ ^[0-9]+$ ]]; then
     exit 2
 fi
 
+# The model needs Python 3.11. The python3 shipped with macOS is older.
+python=
+for candidate in ${PYTHON:+"$PYTHON"} python3 python3.13 python3.12 python3.11; do
+    if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+        python=$candidate
+        break
+    fi
+done
+[[ -n $python ]] || { echo "Python 3.11 or later is required. Set PYTHON to its path." >&2; exit 2; }
+
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 # Materialize only pinned Git objects, including the three Solstice submodules.
@@ -48,8 +58,8 @@ cp "$here/../OpenStreamGate.t.sol" "$here/../EnvelopeVectors.sol" "$here/Settlem
 mkdir -p test/registry/test/utils
 cp -R "$here/../registry/src" test/registry/
 cp "$here/../registry/test/utils/FoundryTest.sol" test/registry/test/utils/
-MOCK_PERIODS="$(PYTHONPATH="$here/../.." python3 -B "$here/activity.py")"
-MOCK_ROUTES="$(python3 -B "$here/routing.py" <<< "$MOCK_PERIODS")"
+MOCK_PERIODS="$(PYTHONPATH="$here/../.." "$python" -B "$here/activity.py")"
+MOCK_ROUTES="$("$python" -B "$here/routing.py" <<< "$MOCK_PERIODS")"
 export MOCK_PERIODS MOCK_ROUTES
 echo "Mock actors, attribution, calendar, price and pool. Partial Q1 amounts for A, synthetic peers."
 # The registry needs via-IR. Keep the upstream build and size checks on their own profile.
